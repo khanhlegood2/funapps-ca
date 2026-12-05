@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://kaleidoscopic-mochi-6070f2.netlify.app/sitemap.xml

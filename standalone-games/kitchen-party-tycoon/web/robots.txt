@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://bucolic-starship-966249.netlify.app/sitemap.xml

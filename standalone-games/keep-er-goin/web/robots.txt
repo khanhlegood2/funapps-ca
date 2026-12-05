@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://superlative-valkyrie-a47571.netlify.app/sitemap.xml

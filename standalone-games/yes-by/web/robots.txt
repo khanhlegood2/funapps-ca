@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://super-malasada-822d82.netlify.app/sitemap.xml
