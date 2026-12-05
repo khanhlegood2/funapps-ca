@@ -30,6 +30,12 @@ Add **funapps.ca** and **www.funapps.ca** as domains on this Netlify project bef
 
 Submit **https://funapps.ca/sitemap.xml** in the verified `funapps.ca` Google Search Console domain property once the domain serves this deployment. It contains the hub, game detail pages, the bundled games, Packet Trace, and the verified game subdomains listed in the catalogue. The foreign `netlify.app` game URLs remain working play links but are excluded from this domain's sitemap. A sitemap helps discovery; it does not guarantee indexing.
 
+## Languages
+
+The header toggle offers 12 languages — Tiếng Việt (default), English, Français, Español, 中文, 日本語, 한국어, Deutsch, Português, Русский, العربية (right-to-left), and हिन्दी. The choice persists in `localStorage` under `funapps-lang-v1` and sets `<html lang>` and `dir` accordingly.
+
+`i18n.js` holds the dictionary (93 keys per language) and `i18n.css` styles the dropdown. Translatable chrome uses `data-i18n` (text), `data-i18n-html` (rich text), `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, plus `data-i18n-template` / `data-i18n-aria-template` with `data-i18n-name` for strings containing a game name. The homepage is server-rendered in Vietnamese so the default shows without a flash; `app.js` and `catalogue.js` re-render their dynamic strings on the `funapps:languagechange` event. Game titles, descriptions, and long-form article bodies stay as published.
+
 ## Favicon
 
 The gold game-controller mark is provided as `favicon.png` (96 × 96), `favicon.ico` (16–256 px), and `apple-touch-icon.png` (180 × 180). The homepage and inline activities share this tab icon. Each standalone game, its detail page, and Packet Trace use their own icon set. The former `/favicon.svg` URL redirects to the PNG. Keep these URLs stable for browser caches and Google Search; search-result icons update after Google recrawls the homepage and image.

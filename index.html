@@ -1,18 +1,18 @@
 <!doctype html>
-<html lang="en-CA">
+<html lang="vi">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3e7">
-  <meta name="description" content="Play Canadian browser games, find a short outing in Halifax or Langley, and pick a game or gift priced in Canadian dollars.">
-  <title>FunApps — Canadian Games, Local Outings &amp; Small Finds</title>
+  <meta name="description" data-i18n-content="meta.description" content="Chơi trò chơi trình duyệt Canada, tìm một chuyến đi ngắn ở Halifax hoặc Langley, và chọn trò chơi hoặc quà tặng tính bằng đô la Canada.">
+  <title data-i18n-title="meta.title">FunApps — Trò chơi Canada, Điểm đến địa phương &amp; Món đồ nhỏ</title>
   <link rel="canonical" href="https://funapps.ca/">
-  <meta property="og:title" content="FunApps — The Harbour Arcade">
-  <meta property="og:description" content="Play Canadian browser games, find a short outing in Halifax or Langley, and pick a game or gift priced in Canadian dollars.">
+  <meta property="og:title" data-i18n-content="meta.title" content="FunApps — Trò chơi Canada, Điểm đến địa phương &amp; Món đồ nhỏ">
+  <meta property="og:description" data-i18n-content="meta.description" content="Chơi trò chơi trình duyệt Canada, tìm một chuyến đi ngắn ở Halifax hoặc Langley, và chọn trò chơi hoặc quà tặng tính bằng đô la Canada.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://funapps.ca/">
   <meta property="og:image" content="https://funapps.ca/art/maritime-harbour.webp">
-  <meta property="og:image:alt" content="An illustrated Atlantic Canadian harbour">
+  <meta property="og:image:alt" content="Minh họa bến cảng Canada Đại Tây Dương">
   <meta name="twitter:card" content="summary_large_image">
   <!-- STRUCTURED_DATA -->
   <!-- ANALYTICS -->
@@ -22,12 +22,14 @@
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="i18n.css">
   <link rel="stylesheet" href="games.css">
   <link rel="stylesheet" href="postcards.css">
   <link rel="stylesheet" href="roadtrip.css">
   <link rel="stylesheet" href="extra.css">
   <link rel="stylesheet" href="rain-window.css">
   <link rel="stylesheet" href="postcard-maker.css">
+  <script src="i18n.js" defer></script>
   <script src="games.js" defer></script>
   <script src="postcards.js" defer></script>
   <script src="roadtrip.js" defer></script>
@@ -39,62 +41,68 @@
   <script src="catalogue.js" defer></script>
 </head>
 <body class="home-page">
-<a class="skip-link" href="#arcade">Skip to games</a>
+<a class="skip-link" href="#arcade" data-i18n="skip">Bỏ qua tới trò chơi</a>
 <header class="site-header">
-  <a class="brand" href="#top" aria-label="funapps.ca home"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a>
-  <nav aria-label="Main navigation"><a href="#arcade">Play</a><a href="#go-out">Go out</a><a href="#find-a-deal">Find a deal</a><a href="#games">Little breaks</a></nav>
+  <a class="brand" href="#top" aria-label="Trang chủ funapps.ca" data-i18n-aria-label="brand.home"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a>
+  <div class="header-actions">
+    <nav aria-label="Main navigation"><a href="#arcade" data-i18n="nav.play">Chơi</a><a href="#go-out" data-i18n="nav.goOut">Đi chơi</a><a href="#find-a-deal" data-i18n="nav.findDeal">Tìm ưu đãi</a><a href="#games" data-i18n="nav.littleBreaks">Nghỉ giải lao</a></nav>
+    <div class="lang-switcher">
+      <button type="button" class="lang-toggle" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ: Tiếng Việt" lang="vi"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current" id="lang-current">VI</span><span class="lang-chevron" aria-hidden="true">▾</span></button>
+      <div class="lang-menu" id="lang-menu" role="menu" aria-label="Ngôn ngữ" hidden></div>
+    </div>
+  </div>
 </header>
 <main id="top">
   <section class="harbour" aria-labelledby="hero-title">
     <div class="harbour-inner">
       <div class="harbour-copy">
-        <h1 id="hero-title">The harbour<br><em>arcade.</em></h1>
-        <p>Canadian browser games with a little East Coast charm. Echo a real Canadian lighthouse signal or take the last shot on today’s curling ice.</p>
+        <h1 id="hero-title" data-i18n-html="hero.title">Bến cảng<br><em>trò chơi.</em></h1>
+        <p data-i18n="hero.lead">Trò chơi trình duyệt Canada với chút duyên dáng bờ Đông. Vang lại tín hiệu hải đăng Canada thật hoặc tung cú ném cuối trên mặt băng curling hôm nay.</p>
         <div class="hero-games">
           <a class="hero-play" data-umami-event="game-launch" data-umami-event-game="harbour-lights" data-umami-event-source="hero" href="/play/harbour-lights/">
             <img src="/icons/harbour-lights.png" width="42" height="42" alt="">
-            Play Harbour Lights
+            <span data-i18n="hero.playHarbour">Chơi Harbour Lights</span>
           </a>
           <a class="hero-play curling" data-umami-event="game-launch" data-umami-event-game="last-rock-curling" data-umami-event-source="hero" href="/play/last-rock-curling/">
             <img src="/icons/last-rock-curling.png" width="42" height="42" alt="">
-            Play Last Rock Curling
+            <span data-i18n="hero.playCurling">Chơi Last Rock Curling</span>
           </a>
         </div>
-        <a class="harbour-browse" href="#arcade">Browse all games</a>
+        <a class="harbour-browse" href="#arcade" data-i18n="hero.browse">Xem tất cả trò chơi</a>
       </div>
       <img class="harbour-print" src="/art/maritime-harbour.webp"
         srcset="/art/maritime-harbour-small.webp 720w, /art/maritime-harbour.webp 1440w"
         sizes="(max-width: 720px) 90vw, (max-width: 1450px) 52vw, 796px"
-        width="1440" height="960" fetchpriority="high" alt="A red lobster boat beside fishing sheds, with gulls and a lighthouse across the harbour">
+        width="1440" height="960" fetchpriority="high" alt="Thuyền tôm hùm đỏ bên cạnh các nhà kho đánh cá, với chim hải âu và hải đăng bên kia bến cảng" data-i18n-alt="hero.imageAlt">
     </div>
   </section>
   <!-- APP_SHELVES -->
   <section class="arcade-section" id="arcade" aria-labelledby="arcade-title">
-    <div class="section-head"><div><div class="eyebrow"><span class="tiny-sun">✳</span> THE FUNAPPS ARCADE</div><h2 id="arcade-title">The Canadian <em>arcade.</em></h2></div><div class="section-intro"><p>Throw the last stone, work a canal lock, or serve the next donair. <strong><!-- GAME_COUNT --> games</strong> to get happily sidetracked.</p></div></div>
-    <div class="catalogue-controls" hidden><label>Find a game<input id="arcade-search" type="search" placeholder="Mountains, Québec, boats…" autocomplete="off"></label><label>Your kind of fun<select id="arcade-category"><option value="all">All games</option></select></label><button id="arcade-reset" type="button">Reset</button></div>
+    <div class="section-head"><div><div class="eyebrow"><span class="tiny-sun">✳</span> <span data-i18n="arcade.eyebrow">KHU TRÒ CHƠI FUNAPPS</span></div><h2 id="arcade-title" data-i18n-html="arcade.title">Khu trò chơi <em>Canada.</em></h2></div><div class="section-intro"><p><span data-i18n="arcade.introPrefix">Ném viên đá cuối, vận hành âu thuyền, hoặc phục vụ món donair tiếp theo.</span> <strong><span data-game-count><!-- GAME_COUNT --></span> <span data-i18n="arcade.introGames">trò chơi</span></strong> <span data-i18n="arcade.introSuffix">để bạn lạc lối vui vẻ.</span></p></div></div>
+    <div class="catalogue-controls" hidden><label><span data-i18n="search.label">Tìm trò chơi</span><input id="arcade-search" type="search" placeholder="Núi, Québec, thuyền…" data-i18n-placeholder="search.placeholder" autocomplete="off"></label><label><span data-i18n="category.label">Kiểu chơi của bạn</span><select id="arcade-category"><option value="all" data-i18n="category.all">Tất cả trò chơi</option></select></label><button id="arcade-reset" type="button" data-i18n="reset">Đặt lại</button></div>
     <p id="arcade-count" class="collection-count" role="status"></p>
     <!-- CATALOGUE_START -->
-    <p>The arcade catalogue is generated when the site builds.</p>
+    <p>Danh mục trò chơi được tạo khi trang được xây dựng.</p>
     <!-- CATALOGUE_END -->
-    <p id="arcade-empty" class="empty-filter" hidden>No games match that search. Try another word or reset the filters.</p>
+    <p id="arcade-empty" class="empty-filter" hidden data-i18n="arcade.empty">Không có trò chơi nào khớp với tìm kiếm. Hãy thử từ khác hoặc đặt lại bộ lọc.</p>
   </section>
-  <section class="next-section" id="canadian-stories" aria-labelledby="stories-title"><div><div class="eyebrow"><span class="tiny-sun">✳</span> A CANADIAN CURIOSITY</div><h2 id="stories-title">Canada’s other <em>Black Friday.</em></h2><p>Before Black Friday became a familiar shopping tradition, Canada’s Avro Arrow programme came to an abrupt end on February 20, 1959. Discover the history, the surprising coincidence and the origins of Cyber Monday.</p><p><a class="button button-dark" href="/articles/avro-arrow-black-friday/">Read the story</a></p></div><span class="next-mark" aria-hidden="true">✳</span></section>
+  <section class="next-section" id="canadian-stories" aria-labelledby="stories-title"><div><div class="eyebrow"><span class="tiny-sun">✳</span> <span data-i18n="stories.eyebrow">MỘT ĐIỀU KỲ THÚ CỦA CANADA</span></div><h2 id="stories-title" data-i18n-html="stories.title">Black Friday <em>khác</em> của Canada.</h2><p data-i18n="stories.body">Trước khi Black Friday trở thành truyền thống mua sắm quen thuộc, chương trình Avro Arrow của Canada đã kết thúc đột ngột vào ngày 20 tháng 2 năm 1959. Khám phá lịch sử, sự trùng hợp bất ngờ và nguồn gốc của Cyber Monday.</p><p><a class="button button-dark" href="/articles/avro-arrow-black-friday/" data-i18n="stories.link">Đọc câu chuyện</a></p></div><span class="next-mark" aria-hidden="true">✳</span></section>
   <section class="games-section" id="games" aria-labelledby="games-heading">
-    <div class="section-head"><div><div class="eyebrow"><span class="tiny-sun">✳</span> YOUR LITTLE FUN BREAK</div><h2 id="games-heading">Or take the <em>scenic route.</em></h2></div><div class="section-intro"><p>Quizzes, puzzles and creative escapes that open right here. Save a favourite or leave it to chance.</p><button class="text-button" id="surprise" type="button">Surprise me</button></div></div>
+    <div class="section-head"><div><div class="eyebrow"><span class="tiny-sun">✳</span> <span data-i18n="games.eyebrow">GIẢI LAO NHỎ CỦA BẠN</span></div><h2 id="games-heading" data-i18n-html="games.title">Hoặc đi <em>đường vòng.</em></h2></div><div class="section-intro"><p data-i18n="games.intro">Câu đố, trò chơi và những chuyến phiêu lưu sáng tạo mở ngay tại đây. Lưu một trò yêu thích hoặc để may mắn quyết định.</p><button class="text-button" id="surprise" type="button" data-i18n="games.surprise">Ngạc nhiên tôi đi</button></div></div>
     <div class="game-tools">
-      <div class="filters" role="group" aria-label="Filter activities"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true">All activities</button><button type="button" class="filter-button" data-filter="puzzles" aria-pressed="false">Puzzles & games</button><button type="button" class="filter-button" data-filter="explore" aria-pressed="false">Explore & create</button><button type="button" class="filter-button" data-filter="favorites" aria-pressed="false">Saved <span aria-hidden="true">♥</span></button></div>
+      <div class="filters" role="group" aria-label="Filter activities"><button type="button" class="filter-button active" data-filter="all" aria-pressed="true" data-i18n="filter.all">Tất cả hoạt động</button><button type="button" class="filter-button" data-filter="puzzles" aria-pressed="false" data-i18n="filter.puzzles">Câu đố &amp; trò chơi</button><button type="button" class="filter-button" data-filter="explore" aria-pressed="false" data-i18n="filter.explore">Khám phá &amp; sáng tạo</button><button type="button" class="filter-button" data-filter="favorites" aria-pressed="false" data-i18n-html="filter.saved">Đã lưu <span aria-hidden="true">♥</span></button></div>
       <p class="filter-note" id="filter-note" aria-live="polite"></p>
     </div>
-    <div class="game-grid" id="game-grid"><p>Loading the games…</p></div>
-    <noscript><p>These mini games need JavaScript enabled to play.</p></noscript>
+    <div class="game-grid" id="game-grid"><p data-i18n="games.loading">Đang tải trò chơi…</p></div>
+    <noscript><p data-i18n="games.noscript">Những trò chơi nhỏ này cần bật JavaScript để chơi.</p></noscript>
   </section>
   <section class="about-section" id="about">
-    <div class="about-art" aria-hidden="true"><div class="sun-icon">✳</div><span>FOR THE JOY<br>OF IT ALL.</span><div class="about-wave">〰</div></div>
-    <div class="about-copy"><div class="eyebrow"><span class="tiny-sun">✳</span> NICE TO HAVE YOU HERE</div><h2>A little less scroll.<br><em>A little more play.</em></h2><p>Fun doesn’t have to be complicated. This is a place for tiny adventures, peaceful puzzles, and the occasional very Canadian detour.</p><p>Come as you are, play at your own pace, and leave whenever real life calls. We’ll be here when you need another break.</p><a class="button button-light" href="#games">Back to the games</a></div>
+    <div class="about-art" aria-hidden="true"><div class="sun-icon">✳</div><span data-i18n-html="about.art">VÌ NIỀM VUI<br>MUÔN ĐIỀU.</span><div class="about-wave">〰</div></div>
+    <div class="about-copy"><div class="eyebrow"><span class="tiny-sun">✳</span> <span data-i18n="about.eyebrow">RẤT VUI ĐƯỢC GẶP BẠN</span></div><h2 data-i18n-html="about.title">Ít cuộn hơn một chút.<br><em>Chơi nhiều hơn một chút.</em></h2><p data-i18n="about.p1">Vui không cần phức tạp. Đây là nơi dành cho những chuyến phiêu lưu nhỏ, những câu đố yên bình, và thỉnh thoảng một chuyến đi vòng rất Canada.</p><p data-i18n="about.p2">Cứ đến như bạn là, chơi theo nhịp của bạn, và rời đi bất cứ lúc nào khi cuộc sống gọi. Chúng tôi sẽ ở đây khi bạn cần một lần nghỉ nữa.</p><a class="button button-light" href="#games" data-i18n="about.button">Quay lại trò chơi</a></div>
   </section>
-  <section class="next-section"><div><div class="eyebrow"><span class="tiny-sun">✳</span> FROM THE SAME CORNER OF THE WEB</div><h2>Made for the <em>fun of it.</em></h2><p>FunApps is a growing collection of playful experiments by Jeffrey Dyer. For useful browser tools, public data and curious investigations, visit its companion site, CoolCode.</p></div><span class="next-mark" aria-hidden="true">✳</span></section>
+  <section class="next-section"><div><div class="eyebrow"><span class="tiny-sun">✳</span> <span data-i18n="next.eyebrow">TỪ CÙNG MỘT GÓC WEB</span></div><h2 data-i18n-html="next.title">Làm vì <em>niềm vui.</em></h2><p data-i18n="next.body">FunApps là bộ sưu tập ngày càng lớn các thí nghiệm vui nhộn của Jeffrey Dyer. Để xem các công cụ trình duyệt hữu ích, dữ liệu công khai và những cuộc điều tra tò mò, hãy ghé thăm trang đồng hành CoolCode.</p></div><span class="next-mark" aria-hidden="true">✳</span></section>
 </main>
-<footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a><p>Little things. Good times. Made with Canada in mind. <span aria-hidden="true">♥</span></p><div class="footer-links"><a href="/privacy/">Privacy</a><a href="/contact/">About &amp; contact</a><a href="https://coolcode.ca/">CoolCode</a><a href="/sitemap.xml">Sitemap</a><a href="https://github.com/jsdyer/funapps-ca">Source</a></div></footer>
-<dialog id="game-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><div class="eyebrow">✳ &nbsp; YOUR FUN BREAK</div><h2 id="dialog-title"></h2></div><button class="close-button" id="close-dialog" aria-label="Close activity">×</button></div><div id="game-container"></div></dialog>
+<footer><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a><p data-i18n-html="footer.tagline">Những điều nhỏ bé. Thời gian vui vẻ. Làm với Canada trong tâm trí. <span aria-hidden="true">♥</span></p><div class="footer-links"><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a><a href="https://coolcode.ca/">CoolCode</a><a href="/sitemap.xml" data-i18n="footer.sitemap">Sơ đồ trang</a><a href="https://github.com/jsdyer/funapps-ca" data-i18n="footer.source">Mã nguồn</a></div></footer>
+<dialog id="game-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><div class="eyebrow" data-i18n="dialog.eyebrow">✳  GIẢI LAO CỦA BẠN</div><h2 id="dialog-title"></h2></div><button class="close-button" id="close-dialog" aria-label="Đóng hoạt động" data-i18n-aria-label="dialog.close">×</button></div><div id="game-container"></div></dialog>
 </body>
 </html>

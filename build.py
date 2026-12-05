@@ -17,9 +17,9 @@ import xml.etree.ElementTree as ET
 ROOT = Path(__file__).resolve().parent
 DIST = ROOT / "dist"
 PUBLIC_FILES = (
-    "styles.css", "games.css", "postcards.css", "roadtrip.css", "extra.css",
+    "styles.css", "i18n.css", "games.css", "postcards.css", "roadtrip.css", "extra.css",
     "rain-window.css", "postcard-maker.css", "detail.css", "favicon.ico", "favicon.png", "apple-touch-icon.png",
-    "games.js", "postcards.js", "roadtrip.js", "extra.js", "rain-window.js",
+    "i18n.js", "games.js", "postcards.js", "roadtrip.js", "extra.js", "rain-window.js",
     "postcard-maker.js", "extensions.js", "app.js", "catalogue.js", "game-embed.js",
 )
 PACKET_FILES = ("index.html", "app.js", "styles.css", "engine.js", "scene.js")
@@ -123,8 +123,8 @@ def game_card(game, source="arcade"):
   <div class="arcade-body"><span class="game-tag">{esc(category)}</span>
     <h3><a {event} href="{esc(game['url'])}">{esc(game['name'])}</a></h3>
     <p>{esc(game['description'])}</p>
-    <div class="arcade-actions"><a {event} class="arcade-direct" href="{esc(game['url'])}" aria-label="Play now, {esc(game['name'])}">Play now</a>
-    <a class="arcade-about" href="{detail_path(game)}" aria-label="About this game, {esc(game['name'])}">About this game</a></div>
+    <div class="arcade-actions"><a {event} class="arcade-direct" href="{esc(game['url'])}" aria-label="Play now, {esc(game['name'])}" data-i18n-aria-template="detail.playNowName" data-i18n-name="{esc(game['name'])}" data-i18n="detail.playNow">Play now</a>
+    <a class="arcade-about" href="{detail_path(game)}" aria-label="About this game, {esc(game['name'])}" data-i18n-aria-template="detail.aboutGameName" data-i18n-name="{esc(game['name'])}" data-i18n="detail.aboutGame">About this game</a></div>
   </div>
 </article>'''
 
@@ -144,7 +144,7 @@ def page_head(title, description, canonical, data=None, *, analytics=True, previ
         preview = (f'<meta property="og:image" content="{esc(preview_url)}"><meta property="og:image:alt" content="{esc(preview_alt)}">\n'
                    f'<meta name="twitter:image" content="{esc(preview_url)}"><meta name="twitter:image:alt" content="{esc(preview_alt)}">')
     return f'''<!doctype html>
-<html lang="en-CA"><head>
+<html lang="vi"><head>
 <meta charset="utf-8">{analytics_tag() if analytics else ""}<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{esc(description)}">
 <link rel="canonical" href="{esc(canonical)}"><meta name="theme-color" content="#253f36">
@@ -154,10 +154,11 @@ def page_head(title, description, canonical, data=None, *, analytics=True, previ
 {preview}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/detail.css">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/i18n.css"><link rel="stylesheet" href="/detail.css">
+<script src="/i18n.js" defer></script>
 {('<script type="application/ld+json">' + json_ld(data) + '</script>') if data else ''}
-</head><body><a class="skip-link" href="#main">Skip to content</a>
-<header class="site-header"><div class="header-inner detail-header"><a class="brand" href="/" aria-label="FunApps home"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a><a href="/#arcade">All games</a></div></header>'''
+</head><body><a class="skip-link" href="#main" data-i18n="detail.skip">Bỏ qua tới nội dung</a>
+<header class="site-header"><div class="header-inner detail-header"><a class="brand" href="/" aria-label="Trang chủ funapps.ca" data-i18n-aria-label="brand.home"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a><div class="header-actions"><a href="/#arcade" data-i18n="detail.allGames">Tất cả trò chơi</a><div class="lang-switcher"><button type="button" class="lang-toggle" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ: Tiếng Việt" lang="vi"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current" id="lang-current">VI</span><span class="lang-chevron" aria-hidden="true">▾</span></button><div class="lang-menu" id="lang-menu" role="menu" aria-label="Ngôn ngữ" hidden></div></div></div></div></header>'''
 
 
 def detail_page(config, game, games, apps=()):
@@ -183,7 +184,7 @@ def detail_page(config, game, games, apps=()):
         source_link = '<p>Explore the records in ' + ' and '.join(links) + '.</p>'
     controls = ""
     if game.get("controls"):
-        controls = '<section class="detail-instructions"><h2>How to play</h2><ul>' + "".join(
+        controls = '<section class="detail-instructions"><h2 data-i18n="detail.howToPlay">Cách chơi</h2><ul>' + "".join(
             f"<li>{esc(item)}</li>" for item in game["controls"]
         ) + "</ul></section>"
     companion = next((app for app in apps if app["related_game"]["slug"] == game["slug"]), None)
@@ -198,18 +199,18 @@ def detail_page(config, game, games, apps=()):
 <main id="main" class="detail-main">
 <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">FunApps</a><span aria-hidden="true">/</span><span>{esc(game['name'])}</span></nav>
 <section class="detail-hero">
-<div class="detail-copy"><p class="eyebrow">{esc(game['category'])} · A FunApps game</p>
+<div class="detail-copy"><p class="eyebrow">{esc(game['category'])} · <span data-i18n="detail.gameEyebrow">Một trò chơi FunApps</span></p>
 <h1>{esc(game['name'])}</h1><p class="detail-description">{esc(game['description'])}</p>
 <div class="guide-actions" data-share-guide="{game['slug']}">
-<a data-umami-event="game-launch" data-umami-event-game="{game['slug']}" data-umami-event-source="guide" class="button button-dark detail-play" href="{esc(game['url'])}">Play {esc(game['name'])}</a>
-<button type="button" data-share-trigger hidden>Share game</button>
+<a data-umami-event="game-launch" data-umami-event-game="{game['slug']}" data-umami-event-source="guide" class="button button-dark detail-play" href="{esc(game['url'])}" data-i18n-template="detail.playGame" data-i18n-name="{esc(game['name'])}">Chơi {esc(game['name'])}</a>
+<button type="button" data-share-trigger hidden data-i18n="detail.share">Chia sẻ trò chơi</button>
 <span role="status"></span><textarea readonly hidden rows="2" aria-label="Game link to copy"></textarea>
 </div>
-<p class="detail-note">Opens the game in this tab. No download needed.</p>{app_link}{story_link}{source_link}</div>
-<div class="detail-art" style="--card-color: {game['color']}" aria-hidden="true"><img src="/icons/{game['slug']}.png" alt="" width="128" height="128"><span class="detail-art-label">A little time, well wasted.</span></div>
+<p class="detail-note" data-i18n="detail.opensNote">Mở trò chơi trong tab này. Không cần tải xuống.</p>{app_link}{story_link}{source_link}</div>
+<div class="detail-art" style="--card-color: {game['color']}" aria-hidden="true"><img src="/icons/{game['slug']}.png" alt="" width="128" height="128"><span class="detail-art-label" data-i18n="detail.artLabel">Một chút thời gian, thật xứng đáng.</span></div>
 </section>{controls}
-<section class="detail-related" aria-labelledby="more-title"><p class="eyebrow">Keep the good time going</p><h2 id="more-title">One more round?</h2><div class="arcade-grid">{''.join(game_card(other, "related") for other in related)}</div></section>
-</main><footer class="detail-footer"><a href="/">Back to all FunApps</a><a href="/privacy/">Privacy</a><a href="/contact/">About &amp; contact</a><a href="https://coolcode.ca/">Explore CoolCode</a></footer>
+<section class="detail-related" aria-labelledby="more-title"><p class="eyebrow" data-i18n="detail.keepGoing">Tiếp tục niềm vui</p><h2 id="more-title" data-i18n="detail.oneMore">Thêm một ván nữa?</h2><div class="arcade-grid">{''.join(game_card(other, "related") for other in related)}</div></section>
+</main><footer class="detail-footer"><a href="/" data-i18n="detail.backAll">Quay lại tất cả FunApps</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a><a href="https://coolcode.ca/" data-i18n="detail.exploreCoolCode">Khám phá CoolCode</a></footer>
 <script type="module" src="/share.mjs"></script></body></html>'''
 
 
@@ -299,7 +300,7 @@ def build():
         if slug == "privacy":
             body = publisher.privacy_body(body, bool(analytics_tag()), ads)
         head = page_head(title + " | FunApps", description, f"{base}/{slug}/", analytics=False)
-        footer = '<footer class="detail-footer"><a href="/">FunApps home</a><a href="/privacy/">Privacy</a><a href="/contact/">About &amp; contact</a></footer>'
+        footer = '<footer class="detail-footer"><a href="/" data-i18n="brand.home">Trang chủ funapps.ca</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer>'
         (destination / "index.html").write_text(head + body + footer + "</body></html>", encoding="utf-8")
     for name in PUBLIC_FILES:
         shutil.copy2(ROOT / name, DIST / name)
@@ -375,7 +376,7 @@ def build():
     (DIST / "_headers").write_text(headers)
     missing = page_head("Page not found | FunApps", "That page is missing. Find your next game at FunApps.", base + "/404.html")
     missing = missing.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    (DIST / "404.html").write_text(missing + '<main id="main" class="detail-main missing-page"><p class="eyebrow">404 · A wrong turn</p><h1>This one got away.</h1><p>There is plenty more to play. Head back to the games and pick something good.</p><a class="button button-dark" href="/">Back to FunApps</a></main></body></html>')
+    (DIST / "404.html").write_text(missing + '<main id="main" class="detail-main missing-page"><p class="eyebrow">404 · A wrong turn</p><h1 data-i18n="detail.missingTitle">Trang này không tồn tại.</h1><p data-i18n="detail.missingBody">Vẫn còn rất nhiều trò để chơi. Quay lại danh sách trò chơi và chọn một trò hay.</p><a class="button button-dark" href="/" data-i18n="detail.missingButton">Quay lại FunApps</a></main></body></html>')
     print(f"Built {len(games)} game pages and {len(sitemap_urls(config, games))} sitemap URLs in dist/")
 
 
