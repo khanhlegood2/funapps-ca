@@ -16,7 +16,7 @@ onUnmounted(()=>{cancelAnimationFrame(frame);document.removeEventListener('keydo
 </script>
 <template>
  <main class="camera-game">
-  <header class="camera-top"><a href="https://funapps.ca/">FunApps</a><h1>Postcards from Canada</h1><a href="?mode=planner">Trip planner</a></header>
+  <header class="camera-top"><a href="https://game9k.netlify.app/">Game9K</a><h1>Postcards from Canada</h1><a href="?mode=planner">Trip planner</a></header>
   <div class="camera-hud"><span class="place">{{region}}</span><span><b>{{state.cards.length}}</b> / 10 postcards</span><span><b>{{state.score}}</b> points</span><span>{{Math.ceil(duration-state.time)}}s</span><button @click="toggle" :disabled="state.phase==='demo'||state.phase==='done'">{{state.phase==='paused'?'Resume':'Pause'}}</button></div>
   <section class="camera-scene" aria-label="Moving Canadian scenery. Photograph landmarks as they enter the central camera frame." @pointerdown="take">
    <svg viewBox="0 0 1000 580" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

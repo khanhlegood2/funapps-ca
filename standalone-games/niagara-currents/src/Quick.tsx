@@ -1,7 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {ROUND_SECONDS,STAGES,fresh,begin,pause,resume,aim,steer,tick,basin,inGlow,type WaterState} from './quick-engine.ts';
 import './quick.css';
-const KEY='funapps:niagara:quick-best';
+const KEY='game9k:niagara:quick-best';
 function readBest(){try{return Number(localStorage.getItem(KEY))||0;}catch{return 0;}}
 export default function Quick(){
  const [s,setS]=useState(fresh),[best,setBest]=useState(readBest),[announcement,setAnnouncement]=useState('Move the gate into the glowing basin.'),ref=useRef(s),field=useRef<HTMLDivElement>(null),held=useRef({left:false,right:false});
@@ -24,7 +24,7 @@ export default function Quick(){
  const nudge=(dir:number)=>{if(ref.current.mode==='demo')start();if(ref.current.mode==='playing')update(aim(ref.current,ref.current.x+dir*.08));};
  const heldButton=(dir:'left'|'right',on:boolean)=>{if(ref.current.mode==='demo'&&on)start();held.current[dir]=on;update(steer(ref.current,Number(held.current.right)-Number(held.current.left)));};
  const active=STAGES[s.stage],lit=inGlow(s),x=100+s.x*800,tx=100+basin(s)*800,progress=Math.min(100,s.fill/active.goal*100),running=s.mode==='playing',ended=s.mode==='won'||s.mode==='finished';
- return <main className="water-game"><header><a className="brand" href="https://funapps.ca/">f.<span>FUNAPPS</span></a><div className="game-title"><h1>Niagara: Current Keeper</h1><p>A mighty river. One little gate.</p></div><a className="planner-link" href="?mode=planner">Channel puzzles</a></header>
+ return <main className="water-game"><header><a className="brand" href="https://game9k.netlify.app/">f.<span>GAME9K</span></a><div className="game-title"><h1>Niagara: Current Keeper</h1><p>A mighty river. One little gate.</p></div><a className="planner-link" href="?mode=planner">Channel puzzles</a></header>
  <section className="water-field" aria-label="Live Niagara water game"><div className="interactive-water" ref={field} tabIndex={0} role="application" aria-label="Move the water gate with Left and Right or A and D. Drag or move a pointer across the scene to aim the current at the glowing basin." onPointerDown={e=>{if(s.mode==='demo')start();if(ref.current.mode!=='playing')return;move(e);e.currentTarget.setPointerCapture(e.pointerId);}} onPointerMove={e=>{if(ref.current.mode==='playing'&&(e.pointerType==='mouse'||e.buttons))move(e);}}>
  <svg viewBox="0 0 1000 700" preserveAspectRatio="none" role="img" aria-label="A waterfall pours through a movable copper gate into a glowing basin. Follow the glowing basin to fill it.">
  <defs><linearGradient id="sky" x2="0" y2="1"><stop stopColor="#62b7c4"/><stop offset="1" stopColor="#c7ebe2"/></linearGradient><linearGradient id="falls" x2="1" y2="0"><stop stopColor="#3bb6c5"/><stop offset=".55" stopColor="#baf4e7"/><stop offset="1" stopColor="#42b9c7"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stopColor="#2ba6b6"/><stop offset="1" stopColor="#0b5c76"/></linearGradient><pattern id="ripple" width="95" height="28" patternUnits="userSpaceOnUse" patternTransform={`translate(${s.time*12%95},0)`}><path d="M5 15q15-8 30 0t30 0" stroke="#b4e9dc" opacity=".22" strokeWidth="2" fill="none"/></pattern></defs>

@@ -43,7 +43,7 @@ function setSweep(on) {
 }
 function readBest() {
   try {
-    const value = JSON.parse(localStorage.getItem('funapps.curling.daily'));
+    const value = JSON.parse(localStorage.getItem('game9k.curling.daily'));
     return value?.day === day && Number.isFinite(value.distance) && value.distance >= 0 ? value.distance : null;
   } catch { return null; }
 }
@@ -133,7 +133,7 @@ function finish() {
     el('share').hidden = false;
     shareMessage = 'Last Rock Curling · ' + (mode === 'daily' ? 'Daily draw ' + day : 'Practice draw') + ' · ' + displayDistance(distance) + ' · ' + (won ? 'Won the end' : tied ? 'Tied measure' : 'Blue held');
     if (mode === 'daily' && Number.isFinite(distance) && (readBest() === null || distance < readBest())) {
-      try { localStorage.setItem('funapps.curling.daily', JSON.stringify({day, distance})); } catch {}
+      try { localStorage.setItem('game9k.curling.daily', JSON.stringify({day, distance})); } catch {}
     }
     refreshBest();
   }
@@ -184,7 +184,7 @@ function nextShot() {
   prepare(true);
 }
 function shareCurling(result) {
-  const url = new URL('https://funapps.ca/play/last-rock-curling/');
+  const url = new URL('https://game9k.netlify.app/play/last-rock-curling/');
   if (mode === 'daily') url.searchParams.set('day', day);
   else url.searchParams.set('mode', mode);
   return shareGame({

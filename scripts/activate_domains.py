@@ -22,7 +22,7 @@ for game in config['games']:
     try:
         with urlopen(url, timeout=15) as response:
             page = response.read().decode('utf-8')
-            if urlsplit(response.url).scheme != 'https' or urlsplit(response.url).hostname != game['custom_domain'] or f'name="funapps-game-id" content="{game["slug"]}"' not in page:
+            if urlsplit(response.url).scheme != 'https' or urlsplit(response.url).hostname != game['custom_domain'] or f'name="game9k-game-id" content="{game["slug"]}"' not in page:
                 raise ValueError('HTTPS destination does not serve the expected game')
         print('READY', url)
         changed.append((game['slug'], game['url'], url))

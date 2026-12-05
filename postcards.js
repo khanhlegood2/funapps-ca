@@ -1,7 +1,7 @@
-/* Postcard Shuffle — a self-contained extension for Fun Apps. */
+/* Postcard Shuffle — a self-contained extension for Game9K. */
 (() => {
   'use strict';
-  if (!window.FunGames) return;
+  if (!window.Game9KGames) return;
 
   // Facts refer to established place names and park descriptions, not live travel advice.
   const cards = [
@@ -94,11 +94,11 @@
     start();
   }
 
-  const previousMount = window.FunGames.mount.bind(window.FunGames);
-  window.FunGames.list.push({ id: 'postcards', title: 'Postcard Shuffle', description: 'Follow a few clues on a coast-to-coast postcard trip.', tag: 'EXPLORE CANADA', icon: '💌', tone: 'coral' });
-  window.FunGames.mount = function (id, container) {
+  const previousMount = window.Game9KGames.mount.bind(window.Game9KGames);
+  window.Game9KGames.list.push({ id: 'postcards', title: 'Postcard Shuffle', description: 'Follow a few clues on a coast-to-coast postcard trip.', tag: 'EXPLORE CANADA', icon: '💌', tone: 'coral' });
+  window.Game9KGames.mount = function (id, container) {
     if (id !== 'postcards') return previousMount(id, container);
-    window.FunGames.unmount(container);
+    window.Game9KGames.unmount(container);
     play(container);
   };
 })();

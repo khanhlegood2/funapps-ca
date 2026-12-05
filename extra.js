@@ -1,4 +1,4 @@
-/* A self-contained, browser-local creative app for Fun Apps. */
+/* A self-contained, browser-local creative app for Game9K. */
 (() => {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
@@ -77,5 +77,5 @@
     }
     draw();
   }
-  window.FunExtra = { metadata, mount };
+  window.Game9KExtra = { metadata, mount };
 })();

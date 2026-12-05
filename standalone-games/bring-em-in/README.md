@@ -2,7 +2,7 @@
 
 A morning of lobster fishing out of Shelburne, Nova Scotia. Steer to your red-and-yellow buoys, slow down and haul, then bring the crate back to Government Wharf before the bell.
 
-Play it on FunApps at [/play/bring-em-in/](https://funapps.ca/play/bring-em-in/).
+Play it on Game9K at [/play/bring-em-in/](https://game9k.netlify.app/play/bring-em-in/).
 
 ## Controls
 

@@ -1,4 +1,4 @@
-/* Fun Apps: small games that run entirely in your browser. */
+/* Game9K: small games that run entirely in your browser. */
 (() => {
   'use strict';
 
@@ -225,7 +225,7 @@
   ];
   const games = { trivia, unscramble: wordGame, memory, bingo };
   let cleanup;
-  window.FunGames = {
+  window.Game9KGames = {
     list,
     mount(id, container) {
       if (!container || !games[id]) throw new Error('Unknown game or missing game container');

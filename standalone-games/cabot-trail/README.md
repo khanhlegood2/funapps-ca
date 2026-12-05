@@ -34,7 +34,7 @@ Comfort is lost on rough shoulders and restored gradually during gentle road dri
 
 ## Build / test
 
-`web/` is the complete static deployment directory. Serve it at any path with an ordinary HTTP server; all assets use relative URLs. The expected public path is `https://funapps.ca/play/cabot-trail/`.
+`web/` is the complete static deployment directory. Serve it at any path with an ordinary HTTP server; all assets use relative URLs. The expected public path is `https://game9k.netlify.app/play/cabot-trail/`.
 
 ```sh
 npm test

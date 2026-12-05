@@ -20,7 +20,7 @@
   ];
   const sliderIds = ['position', 'aim', 'power'];
   const savedRounds = new Map();
-  const bestKey = 'funapps-crokinole-solo-best';
+  const bestKey = 'game9k-crokinole-solo-best';
   let mode = 'two', hits = 0, best = 0, drag = null;
   let discs, bank, shots, rolling, frame, last, elapsed, lastResult;
 

@@ -1,11 +1,11 @@
 /* Register standalone activities with the shared game launcher. */
 (() => {
   'use strict';
-  const games = window.FunGames;
+  const games = window.Game9KGames;
   if (!games) return;
   const extensions = [
     window.RoadTripGame && { info: { ...window.RoadTripGame.info, category: 'explore' }, mount: window.RoadTripGame.mount },
-    window.FunExtra && { info: { ...window.FunExtra.metadata, category: 'explore' }, mount: window.FunExtra.mount },
+    window.Game9KExtra && { info: { ...window.Game9KExtra.metadata, category: 'explore' }, mount: window.Game9KExtra.mount },
     window.RainWindow,
     window.PostcardMaker
   ].filter(Boolean);

@@ -2,7 +2,7 @@
 
 You're a seagull on the Halifax Waterfront boardwalk. Swoop through tourists' fries, fish & chips, ice cream, donairs and lobster rolls before your belly runs empty. Dodge the newspaper swats, out-steal the rival gulls, and cash in when the Noon Gun on Citadel Hill makes everyone drop their snacks.
 
-Play it on FunApps at [/play/boardwalk-bandit/](https://funapps.ca/play/boardwalk-bandit/).
+Play it on Game9K at [/play/boardwalk-bandit/](https://game9k.netlify.app/play/boardwalk-bandit/).
 
 ## Controls
 

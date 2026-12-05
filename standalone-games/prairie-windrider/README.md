@@ -29,7 +29,7 @@ Five wind-vector delivery puzzles seen through the eyes of a fictional Maritime 
 
 **Technology:** JavaScript ES modules, **p5.js 2.4.0** in explicit **Canvas 2D (`P2D`)** mode, ordinary accessible HTML controls. All gameplay state changes immediately on an action. `noLoop()` and `redraw()` draw only when needed; the game has no real-time animation dependency, timer, WebGL, API, account, CDN, or remote font.
 
-Production URL: `https://funapps.ca/play/prairie-windrider/`.
+Production URL: `https://game9k.netlify.app/play/prairie-windrider/`.
 
 ## Build
 

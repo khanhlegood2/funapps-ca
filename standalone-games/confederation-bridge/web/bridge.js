@@ -745,7 +745,7 @@
   }
 
   // src/game/mount.ts
-  var BEST_KEY = "funapps-hemmed-in-best";
+  var BEST_KEY = "game9k-hemmed-in-best";
   function readBest() {
     try {
       const n = Number(localStorage.getItem(BEST_KEY) || 0);

@@ -1,12 +1,12 @@
 {
-  "base_url": "https://funapps.ca",
-  "title": "FunApps — Canadian Games, Local Outings & Small Finds",
+  "base_url": "https://game9k.netlify.app",
+  "title": "Game9K — Canadian Games, Local Outings & Small Finds",
   "description": "Play Canadian browser games, find a short outing in Halifax or Langley, and pick a game or gift priced in Canadian dollars.",
   "games": [
     {
       "slug": "harbour-lights",
       "name": "Harbour Lights",
-      "url": "https://funapps.ca/play/harbour-lights/",
+      "url": "https://game9k.netlify.app/play/harbour-lights/",
       "description": "Watch a Canadian lighthouse and send its rhythm back. Compare your flashes with the Canadian Coast Guard record for each light.",
       "category": "Play the data",
       "icon": "⚓",
@@ -31,7 +31,7 @@
     {
       "slug": "last-rock-curling",
       "name": "Last Rock Curling",
-      "url": "https://funapps.ca/play/last-rock-curling/",
+      "url": "https://game9k.netlify.app/play/last-rock-curling/",
       "description": "You have the last stone. Set your line and weight, sweep around a guard and outdraw blue. Play the daily draw or pass the sheet between two players.",
       "category": "Tabletop & puzzles",
       "icon": "🥌",
@@ -49,7 +49,7 @@
     {
       "slug": "yesterdays-internet",
       "name": "Yesterday’s Internet",
-      "url": "https://funapps.ca/play/yesterdays-internet/",
+      "url": "https://game9k.netlify.app/play/yesterdays-internet/",
       "description": "Which came first on the Canadian internet? Compare bulletin boards, FreeNets and early broadband, then uncover the dates in the original records.",
       "category": "Play the data",
       "icon": "💾",
@@ -76,7 +76,7 @@
     {
       "slug": "crokinole-night",
       "name": "Crokinole Night",
-      "url": "https://funapps.ca/play/crokinole-night/",
+      "url": "https://game9k.netlify.app/play/crokinole-night/",
       "description": "Flick discs around eight pegs on a shared board, or take six solo shots at targets that get smaller each round.",
       "category": "Tabletop & puzzles",
       "icon": "🔴",
@@ -95,7 +95,7 @@
     {
       "slug": "rideau-lockmaster",
       "name": "Rideau Lockmaster",
-      "url": "https://funapps.ca/play/rideau-lockmaster/",
+      "url": "https://game9k.netlify.app/play/rideau-lockmaster/",
       "description": "Guide a boat through three miniature canal locks. Match the water levels and work the gates in as few moves as possible.",
       "category": "Tabletop & puzzles",
       "icon": "🛥️",
@@ -113,7 +113,7 @@
     {
       "slug": "sugar-shack-shift",
       "name": "Sugar Shack Shift",
-      "url": "https://funapps.ca/play/sugar-shack-shift/",
+      "url": "https://game9k.netlify.app/play/sugar-shack-shift/",
       "description": "Run a Québec sugar shack in twelve turns. Watch the wind, feed the fire and draw each batch when the pan turns amber.",
       "category": "Food & frenzy",
       "icon": "🍁",
@@ -131,7 +131,7 @@
     {
       "slug": "last-boat",
       "name": "Last Boat",
-      "url": "https://funapps.ca/play/last-boat/",
+      "url": "https://game9k.netlify.app/play/last-boat/",
       "description": "The horn already went at Western Brook Pond. Run the boardwalk, jump the rocks, duck the spruce, and reach the dock before the tour boat slips into the fjord.",
       "category": "Road trips & exploration",
       "icon": "🚤",
@@ -149,7 +149,7 @@
     {
       "slug": "bring-em-in",
       "name": "Bring 'Em In",
-      "url": "https://funapps.ca/play/bring-em-in/",
+      "url": "https://game9k.netlify.app/play/bring-em-in/",
       "description": "A morning out of Shelburne, Nova Scotia. Steer to your red buoys, haul the pots, and tie up at Government Wharf before the bell.",
       "category": "Food & frenzy",
       "icon": "🦞",
@@ -167,7 +167,7 @@
     {
       "slug": "boardwalk-bandit",
       "name": "Boardwalk Bandit",
-      "url": "https://funapps.ca/play/boardwalk-bandit/",
+      "url": "https://game9k.netlify.app/play/boardwalk-bandit/",
       "description": "Be a Halifax Waterfront seagull. Swoop through tourists' fries, fish & chips and donairs, dodge the rolled-up newspapers, and feast when the Noon Gun makes everyone drop their snacks.",
       "category": "Food & frenzy",
       "icon": "🐦",
@@ -186,7 +186,7 @@
     {
       "slug": "rockies-explorer",
       "name": "Westward: Mountain Run",
-      "url": "https://funapps.ca/play/rockies-explorer/",
+      "url": "https://game9k.netlify.app/play/rockies-explorer/",
       "description": "Jump into a mountain run. Hop over rocks, collect postcards, and watch Banff-inspired peaks give way to Jasper.",
       "category": "Road trips & exploration",
       "icon": "🏔️",
@@ -204,7 +204,7 @@
     {
       "slug": "prairie-windrider",
       "name": "Prairie Windrider",
-      "url": "https://funapps.ca/play/prairie-windrider/",
+      "url": "https://game9k.netlify.app/play/prairie-windrider/",
       "description": "Catch the prairie breeze in a land yacht. Steer through a moving landscape, collect mail, and dodge the obstacles.",
       "category": "Quick challenges",
       "icon": "🌾",
@@ -222,7 +222,7 @@
     {
       "slug": "arctic-expedition",
       "name": "North of the Harbour: Supply Run",
-      "url": "https://funapps.ca/play/arctic-expedition/",
+      "url": "https://game9k.netlify.app/play/arctic-expedition/",
       "description": "Take a sled across the northern ice. Steer for supply crates, dodge dark ice, and bring home a better score.",
       "category": "Quick challenges",
       "icon": "❄️",
@@ -240,7 +240,7 @@
     {
       "slug": "quebec-bonjour",
       "name": "Bonjour, voisin! — Québec",
-      "url": "https://funapps.ca/play/quebec-bonjour/",
+      "url": "https://game9k.netlify.app/play/quebec-bonjour/",
       "description": "You’re an anglophone visiting a Québec restaurant. Order the food you want in French, with picture cues and friendly English help.",
       "category": "Food & frenzy",
       "icon": "⚜️",
@@ -259,7 +259,7 @@
     {
       "slug": "cabot-tower-signals",
       "name": "Signal Hill: 1901",
-      "url": "https://funapps.ca/play/cabot-tower-signals/",
+      "url": "https://game9k.netlify.app/play/cabot-tower-signals/",
       "description": "Fly Marconi’s kite antenna into the golden signal. Hold close to the centre for more points as you receive three dots across the Atlantic.",
       "category": "Quick challenges",
       "icon": "📡",
@@ -277,7 +277,7 @@
     {
       "slug": "niagara-currents",
       "name": "Niagara: Current Keeper",
-      "url": "https://funapps.ca/play/niagara-currents/",
+      "url": "https://game9k.netlify.app/play/niagara-currents/",
       "description": "The water is already flowing. Slide the gate to guide Niagara’s current into the glowing basin and fill each stage.",
       "category": "Quick challenges",
       "icon": "💦",
@@ -295,7 +295,7 @@
     {
       "slug": "fundy-tidekeeper",
       "name": "Fundy Tidekeeper",
-      "url": "https://funapps.ca/play/fundy-tidekeeper/",
+      "url": "https://game9k.netlify.app/play/fundy-tidekeeper/",
       "description": "Ride the moving Fundy tide. Steer your boat toward floating supplies and clear the rocks as the water rises and falls.",
       "category": "Quick challenges",
       "icon": "🌊",
@@ -313,7 +313,7 @@
     {
       "slug": "cabot-trail",
       "name": "Cabot Trail: Postcard Cruise",
-      "url": "https://funapps.ca/play/cabot-trail/",
+      "url": "https://game9k.netlify.app/play/cabot-trail/",
       "description": "The car is rolling and Cape Breton’s curves are ahead. Steer through the scenery and collect photo pickups along the road.",
       "category": "Road trips & exploration",
       "icon": "🚙",
@@ -331,7 +331,7 @@
     {
       "slug": "confederation-bridge",
       "name": "Hemmed In: Confederation Bridge",
-      "url": "https://funapps.ca/play/confederation-bridge/",
+      "url": "https://game9k.netlify.app/play/confederation-bridge/",
       "description": "Twelve point nine kilometres, one lane each way, and concrete tall enough to edit out the ocean. Weave past trucks, fight the Strait's wind, and sit up to sneak a look over the wall — if you can still steer.",
       "category": "Road trips & exploration",
       "icon": "🌉",
@@ -349,7 +349,7 @@
     {
       "slug": "kouchibouguac-cycle",
       "name": "Kouchibouguac: Trail Ride",
-      "url": "https://funapps.ca/play/kouchibouguac-cycle/",
+      "url": "https://game9k.netlify.app/play/kouchibouguac-cycle/",
       "description": "Hop on and start pedalling. Steer through a moving park-inspired trail, collect camera pickups, and dodge the fallen logs.",
       "category": "Road trips & exploration",
       "icon": "🚲",
@@ -367,7 +367,7 @@
     {
       "slug": "pei-potato-harvest",
       "name": "PEI Potato Harvest",
-      "url": "https://funapps.ca/play/pei-potato-harvest/",
+      "url": "https://game9k.netlify.app/play/pei-potato-harvest/",
       "description": "Potatoes are popping out of PEI’s red soil. Pick the ripe ones, leave the rocks, and fill your basket before the shift ends.",
       "category": "Food & frenzy",
       "icon": "🥔",
@@ -385,7 +385,7 @@
     {
       "slug": "newfoundland-ferry",
       "name": "Newfoundland Ferry",
-      "url": "https://funapps.ca/play/newfoundland-ferry/",
+      "url": "https://game9k.netlify.app/play/newfoundland-ferry/",
       "description": "Cars are arriving and the ferry is getting ready to sail. Match each vehicle to its pictured lane and get everyone aboard.",
       "category": "Quick challenges",
       "icon": "⛴️",
@@ -422,7 +422,7 @@
     {
       "slug": "canada-roadtrip",
       "name": "Postcards from Canada",
-      "url": "https://funapps.ca/play/canada-roadtrip/",
+      "url": "https://game9k.netlify.app/play/canada-roadtrip/",
       "description": "One van, ten views, two oceans. Snap moving landmarks as they enter your camera frame on a quick cross-Canada trip.",
       "category": "Quick challenges",
       "icon": "🗺️",
@@ -865,7 +865,7 @@
       "slug": "powerline-pedal",
       "name": "Powerline Pedal",
       "url": "https://powerline-funapps.netlify.app/",
-      "description": "Bike the Powerline Trail (Mainland North Trail) in Halifax, NS and dodge the dogs that dart out — leashed or not. A funapps.ca game.",
+      "description": "Bike the Powerline Trail (Mainland North Trail) in Halifax, NS and dodge the dogs that dart out — leashed or not. A Game9K game.",
       "category": "Road trips & exploration",
       "icon": "🚲",
       "color": "#b6cba5",
@@ -882,7 +882,7 @@
       "slug": "one-bar",
       "name": "One Bar — Dead Zone: Trans-Canada",
       "url": "https://one-bar-funapps.netlify.app/",
-      "description": "Vancouver to Nan's in Halifax for Christmas Eve. 5,725 km. Darrell's driving. You're on the phone — and you've got one bar. A funapps.ca road-trip game.",
+      "description": "Vancouver to Nan's in Halifax for Christmas Eve. 5,725 km. Darrell's driving. You're on the phone — and you've got one bar. A Game9K road-trip game.",
       "category": "Road trips & exploration",
       "icon": "📱",
       "color": "#aac7d2",
@@ -899,7 +899,7 @@
       "slug": "harbour-candlepin",
       "name": "Harbour Candlepin",
       "url": "https://candlepin-funapps.netlify.app/",
-      "description": "Harbour Candlepin — a Halifax alley. Three balls a frame, skinny pins, and deadwood that stays. A FunApps game.",
+      "description": "Harbour Candlepin — a Halifax alley. Three balls a frame, skinny pins, and deadwood that stays. A Game9K game.",
       "category": "Quick challenges",
       "icon": "🎳",
       "color": "#d6b4a7",
@@ -933,7 +933,7 @@
       "slug": "avro-arrow",
       "name": "Arrow: Keep Her Flying",
       "url": "https://arrow-funapps.netlify.app/",
-      "description": "Fly the Avro Arrow from first flight to Black Friday. Hit the test rings, dodge the gulls, the red tape and the Bomarc missiles. A funapps.ca game.",
+      "description": "Fly the Avro Arrow from first flight to Black Friday. Hit the test rings, dodge the gulls, the red tape and the Bomarc missiles. A Game9K game.",
       "category": "Quick challenges",
       "icon": "✈️",
       "color": "#a6ccdc",
@@ -951,7 +951,7 @@
       "slug": "loonie-meltdown",
       "name": "Loonie Meltdown",
       "url": "https://loonie-funapps.netlify.app/",
-      "description": "The loonie presses are on the fritz! Catch the coins, fix the jammed presses and don't let Canada run out of loonies. A free browser game from funapps.ca.",
+      "description": "The loonie presses are on the fritz! Catch the coins, fix the jammed presses and don't let Canada run out of loonies. A free browser game from Game9K.",
       "category": "Quick challenges",
       "icon": "🪙",
       "color": "#e2ca85",
@@ -1019,7 +1019,7 @@
       "slug": "mountie-ride-home",
       "name": "Mountie Ride Home",
       "url": "https://rcmp-funapps.netlify.app/",
-      "description": "Gallop a Mountie from Depot in Regina all the way home to Halifax. Jump hay bales, moose and Ontario construction. A funapps.ca game.",
+      "description": "Gallop a Mountie from Depot in Regina all the way home to Halifax. Jump hay bales, moose and Ontario construction. A Game9K game.",
       "category": "Road trips & exploration",
       "icon": "🐎",
       "color": "#d4b7ab",
@@ -1053,7 +1053,7 @@
       "slug": "citadel-hill-climb",
       "name": "Citadel Hill Climb",
       "url": "https://citadel-funapps.netlify.app/",
-      "description": "Push a stroller or wheelchair up Halifax's Citadel Hill before the noon gun goes off. A funapps.ca game.",
+      "description": "Push a stroller or wheelchair up Halifax's Citadel Hill before the noon gun goes off. A Game9K game.",
       "category": "Road trips & exploration",
       "icon": "🏰",
       "color": "#c6c8ae",

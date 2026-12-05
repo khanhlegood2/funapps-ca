@@ -8,7 +8,7 @@
   let confirmRestart = $state(false);
   let confirmAdvance = $state(false);
   let best = $state(0);
-  try { best = Math.max(0, Number(localStorage.getItem('funapps-pei-harvest-best')) || 0); } catch {}
+  try { best = Math.max(0, Number(localStorage.getItem('game9k-pei-harvest-best')) || 0); } catch {}
   const field = $derived(farm.fields[selected]);
   const crop = $derived(field.crop);
   const weather = $derived(WEATHER[farm.day - 1]);
@@ -19,7 +19,7 @@
   function nextTurn() {
     if (farm.actions > 0 && !confirmAdvance) { confirmAdvance = true; return; }
     farm = advance(farm); confirmAdvance = false;
-    if (farm.finished && summary.score > best) { best = summary.score; try { localStorage.setItem('funapps-pei-harvest-best', String(best)); } catch {} }
+    if (farm.finished && summary.score > best) { best = summary.score; try { localStorage.setItem('game9k-pei-harvest-best', String(best)); } catch {} }
   }
   function restart() { farm = initialState(); selected = 0; confirmRestart = false; confirmAdvance = false; welcome = false; }
   function modalFocus(node: HTMLElement) {
@@ -42,7 +42,7 @@
 
 <div class="app-shell" inert={welcome || help || confirmRestart || farm.finished}>
   <header class="topbar">
-    <a href="https://funapps.ca" class="brand"><span class="brand-mark">f.</span> FunApps <span class="brand-divider">/</span> Island collection</a>
+    <a href="https://game9k.netlify.app" class="brand"><span class="brand-mark">f.</span> Game9K <span class="brand-divider">/</span> Island collection</a>
     <div class="top-actions"><a href="./">Quick harvest</a><span class="built-tag">PEI · CANADA</span><button class="quiet" onclick={() => help = true}>How to play</button><button class="quiet" onclick={() => confirmRestart = true}>New season</button></div>
   </header>
 
@@ -136,7 +136,7 @@
 {#if welcome || help || confirmRestart || farm.finished}
   <div class="modal-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1" use:modalFocus>
     {#if farm.finished}
-      <span class="eyebrow">THE SEASON IS IN</span><div class="result-medal" aria-hidden="true">{summary.won ? '✦' : '❋'}</div><h2 id="modal-title">{summary.title}.</h2><p>{summary.won ? 'All three community orders delivered. The Island ate well, and you grew something good.' : 'The season has closed. Try a mix of crops, read the forecast, and save your harvest for the order board.'}</p><div class="result-stats"><div><strong>{summary.score}</strong><span>Season score</span></div><div><strong>${farm.cash}</strong><span>Farm funds</span></div><div><strong>{farm.harvested}</strong><span>Crates grown</span></div></div><p class="result-detail">{summary.core}/3 community orders · {farm.premiumHarvested} premium crates · Best score {best}</p><div class="modal-actions"><button class="primary" onclick={restart}>Grow another season</button><a class="secondary" href="https://funapps.ca">Back to FunApps</a></div>
+      <span class="eyebrow">THE SEASON IS IN</span><div class="result-medal" aria-hidden="true">{summary.won ? '✦' : '❋'}</div><h2 id="modal-title">{summary.title}.</h2><p>{summary.won ? 'All three community orders delivered. The Island ate well, and you grew something good.' : 'The season has closed. Try a mix of crops, read the forecast, and save your harvest for the order board.'}</p><div class="result-stats"><div><strong>{summary.score}</strong><span>Season score</span></div><div><strong>${farm.cash}</strong><span>Farm funds</span></div><div><strong>{farm.harvested}</strong><span>Crates grown</span></div></div><p class="result-detail">{summary.core}/3 community orders · {farm.premiumHarvested} premium crates · Best score {best}</p><div class="modal-actions"><button class="primary" onclick={restart}>Grow another season</button><a class="secondary" href="https://game9k.netlify.app">Back to Game9K</a></div>
     {:else if confirmRestart}
       <span class="eyebrow">A FRESH PATCH</span><h2 id="modal-title">Start a new season?</h2><p>Your current fields, crates and funds will be reset. Your best score stays.</p><div class="modal-actions"><button class="primary" onclick={() => confirmRestart = false}>Keep this season</button><button class="secondary" onclick={restart}>Start over</button></div>
     {:else}

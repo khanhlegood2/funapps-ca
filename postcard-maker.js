@@ -390,7 +390,7 @@
         const url = URL.createObjectURL(blob);
         const link = element('a');
         link.href = url;
-        link.download = 'my-funapps-postcard.png';
+        link.download = 'my-game9k-postcard.png';
         document.body.append(link);
         link.click();
         link.remove();

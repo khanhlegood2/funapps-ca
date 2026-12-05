@@ -18,14 +18,14 @@ function keydown(event:KeyboardEvent){if(event.ctrlKey||event.metaKey||event.alt
  if(event.code==='Escape'||event.code==='KeyP'){event.preventDefault();if(!event.repeat)pause();}}
 function keyup(event:KeyboardEvent){held.delete(event.code);steer=(held.has('ArrowRight')||held.has('KeyD')?1:0)-(held.has('ArrowLeft')||held.has('KeyA')?1:0);}
 function blur(){sled.value=pauseSled(sled.value);stop();held.clear();}function visibility(){if(document.hidden)blur();}
-onMounted(()=>{reduced.value=matchMedia('(prefers-reduced-motion: reduce)').matches;try{best.value=Number(localStorage.getItem('funapps-arctic-sled-best'))||0;}catch{}last=performance.now();
- const draw=(now:number)=>{const before=sled.value.mode;sled.value=tickSled(sled.value,(now-last)/1000,steer,target);last=now;if(before==='playing'&&['won','over'].includes(sled.value.mode)&&points.value>best.value){best.value=points.value;try{localStorage.setItem('funapps-arctic-sled-best',String(best.value));}catch{}}raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
+onMounted(()=>{reduced.value=matchMedia('(prefers-reduced-motion: reduce)').matches;try{best.value=Number(localStorage.getItem('game9k-arctic-sled-best'))||0;}catch{}last=performance.now();
+ const draw=(now:number)=>{const before=sled.value.mode;sled.value=tickSled(sled.value,(now-last)/1000,steer,target);last=now;if(before==='playing'&&['won','over'].includes(sled.value.mode)&&points.value>best.value){best.value=points.value;try{localStorage.setItem('game9k-arctic-sled-best',String(best.value));}catch{}}raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
  window.addEventListener('keydown',keydown);window.addEventListener('keyup',keyup);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',visibility);});
 onUnmounted(()=>{cancelAnimationFrame(raf);window.removeEventListener('keydown',keydown);window.removeEventListener('keyup',keyup);window.removeEventListener('blur',blur);document.removeEventListener('visibilitychange',visibility);});
 </script>
 <template>
 <main class="sled-game">
- <header><a class="brand" href="https://funapps.ca/" aria-label="Back to FunApps">f<span>FunApps</span></a><h1>North of the Harbour<span>Supply Run</span></h1><a class="planner" href="?mode=planner">Expedition planner</a></header>
+ <header><a class="brand" href="https://game9k.netlify.app/" aria-label="Back to Game9K">f<span>Game9K</span></a><h1>North of the Harbour<span>Supply Run</span></h1><a class="planner" href="?mode=planner">Expedition planner</a></header>
  <div class="icefield">
   <button ref="world" class="world" aria-label="Snowfield. Move left or right to catch orange supplies and avoid dark ice." @pointerdown="down" @pointermove="move" @pointerup="stop" @pointercancel="stop">
    <svg viewBox="0 0 960 590" preserveAspectRatio="none" role="img" aria-label="A sled moving through a snowy northern landscape. Orange supply crates slide toward you; dark ice patches are hazards.">

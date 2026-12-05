@@ -2,7 +2,7 @@
 
 A short run along the Western Brook Pond boardwalk. The tour boat has already sounded its horn. Jump the rocks, duck the spruce, and reach the dock before the sailing leaves.
 
-Play it on FunApps at [/play/last-boat/](https://funapps.ca/play/last-boat/).
+Play it on Game9K at [/play/last-boat/](https://game9k.netlify.app/play/last-boat/).
 
 ## Controls
 

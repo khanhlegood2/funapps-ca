@@ -27,7 +27,7 @@ The suite has **14 tests**: eight original puzzle tests and six arcade tests cov
 
 A complete **React + TypeScript + SVG** channel-routing puzzle, told through little notes from a Maritime traveller visiting Niagara. Six original boards progress from a simple bend to branching networks that share twelve finite water units between scenic falls, a mist garden and a small turbine.
 
-Production path: `https://funapps.ca/play/niagara-currents/`.
+Production path: `https://game9k.netlify.app/play/niagara-currents/`.
 
 ## Play
 
