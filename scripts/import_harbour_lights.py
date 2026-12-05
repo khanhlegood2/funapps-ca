@@ -2,7 +2,7 @@
 
 Run with --checkout /path/to/lightkeeper to use an existing local Git clone.
 Without a checkout the exact same bytes are read from Lightkeeper on GitHub.
-The normal FunApps build uses the checked-in deck and does not need the network.
+The normal Game9K build uses the checked-in deck and does not need the network.
 """
 import argparse
 import json

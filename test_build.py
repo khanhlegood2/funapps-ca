@@ -17,11 +17,20 @@ class CatalogueBuildTests(unittest.TestCase):
         games = build.validate_config(self.config)
         urls = build.sitemap_urls(self.config, games)
         self.assertEqual(len(urls), len(set(urls)))
-        self.assertIn("https://donair.funapps.ca/", urls)
-        self.assertIn("https://clams.funapps.ca/", urls)
-        self.assertIn("https://funapps.ca/packet-trace/", urls)
-        self.assertTrue(all("netlify.app" not in url for url in urls))
-        expected_play = sum(bool(game.get("include_play_url_in_sitemap")) for game in games)
+        # External game hosts stay out of the hub sitemap; only hub-host
+        # launch URLs (game9k.netlify.app/play/...) are included.
+        self.assertNotIn("https://donair.funapps.ca/", urls)
+        self.assertNotIn("https://clams.funapps.ca/", urls)
+        self.assertIn("https://game9k.netlify.app/packet-trace/", urls)
+        self.assertIn("https://game9k.netlify.app/play/harbour-lights/", urls)
+        self.assertTrue(all(url.startswith("https://game9k.netlify.app/") for url in urls))
+        from urllib.parse import urlsplit
+        host = urlsplit(self.config["base_url"]).hostname
+        expected_play = sum(
+            bool(game.get("include_play_url_in_sitemap"))
+            and (urlsplit(game["url"]).hostname == host or (urlsplit(game["url"]).hostname or "").endswith("." + host))
+            for game in games
+        )
         self.assertEqual(len(games) + 3 + len(build.INFO_PAGES) + expected_play + len(build.lifestyle.routes(build.lifestyle.read("apps.json"))), len(urls))
 
     def test_verification_and_editorial_ads_are_enabled_separately(self):
@@ -52,7 +61,7 @@ class CatalogueBuildTests(unittest.TestCase):
         options = {"UMAMI_SCRIPT_URL": "https://stats.example.com/script.js",
                    "UMAMI_WEBSITE_ID": "bf1a19b6-e3a8-44fa-9480-d2edb6355047"}
         with patch.dict("os.environ", options):
-            self.assertIn('data-domains="funapps.ca,www.funapps.ca"', build.analytics_tag())
+            self.assertIn('data-domains="game9k.netlify.app"', build.analytics_tag())
         with patch.dict("os.environ", {**options, "UMAMI_SCRIPT_URL": "javascript:alert(1)"}):
             with self.assertRaises(ValueError):
                 build.analytics_tag()
@@ -107,7 +116,7 @@ class CatalogueBuildTests(unittest.TestCase):
         game["url"] = "https://example.com/"
         with self.assertRaisesRegex(ValueError, "local bundle must use"):
             build.validate_config(self.config)
-        game["url"] = f"https://funapps.ca/play/{game['slug']}/"
+        game["url"] = f"https://game9k.netlify.app/play/{game['slug']}/"
         self.assertTrue(build.validate_config(self.config))
 
 
@@ -122,7 +131,7 @@ class LanguageToggleTests(unittest.TestCase):
         self.assertEqual(len(codes), 12)
         self.assertEqual(codes[0], "vi")
         self.assertIn("DEFAULT_LANG = 'vi'", self.i18n)
-        self.assertIn("funapps-lang-v1", self.i18n)
+        self.assertIn("game9k-lang-v1", self.i18n)
         # Arabic is the only right-to-left language.
         self.assertEqual(self.i18n.count("dir: 'rtl'"), 1)
         self.assertIn("{ code: 'ar'", self.i18n)
@@ -156,7 +165,7 @@ class LanguageToggleTests(unittest.TestCase):
         # Vietnamese default copy is server-rendered (no flash of English).
         self.assertIn("Bỏ qua tới trò chơi", self.index)
         self.assertIn("Bến cảng", self.index)
-        # i18n.js loads before the dynamic renderers that consume FunI18n.
+        # i18n.js loads before the dynamic renderers that consume Game9KI18n.
         self.assertLess(self.index.index('src="i18n.js"'), self.index.index('src="app.js"'))
         self.assertLess(self.index.index('src="i18n.js"'), self.index.index('src="catalogue.js"'))
 
@@ -169,7 +178,7 @@ class LanguageToggleTests(unittest.TestCase):
     def test_build_publishes_i18n_assets_and_detail_toggle(self):
         self.assertIn("i18n.js", build.PUBLIC_FILES)
         self.assertIn("i18n.css", build.PUBLIC_FILES)
-        head = build.page_head("T | FunApps", "D", "https://funapps.ca/x/")
+        head = build.page_head("T | Game9K", "D", "https://game9k.netlify.app/x/")
         self.assertIn('<html lang="vi">', head)
         self.assertIn('id="lang-toggle"', head)
         self.assertIn("/i18n.js", head)

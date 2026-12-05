@@ -2,7 +2,7 @@
 
 An immediately moving mountain runner, with the original trail-planning game retained as an optional mode. Built with **Svelte 5, TypeScript and original SVG artwork**. A traveller from the Maritimes has brought a sketchbook and a thermos to the inland Canadian Rockies. Four fictional expeditions draw inspiration from Banff, Bow Lake country, the Icefields corridor and Jasper.
 
-Production address: `https://funapps.ca/play/rockies-explorer/`.
+Production address: `https://game9k.netlify.app/play/rockies-explorer/`.
 
 ## Quick play (default)
 
@@ -53,7 +53,7 @@ npm run check
 npm run build
 ```
 
-`npm run dev` starts Vite. `web/` contains the complete production release, with relative asset paths so it can run in a subdirectory or on its own static host. The parent FunApps build copies it to `/play/rockies-explorer/`. Rebuild `web/` after editing `src/` and commit both together. Runtime license notices are in `public/THIRD-PARTY-LICENSES.txt` and are copied into the release.
+`npm run dev` starts Vite. `web/` contains the complete production release, with relative asset paths so it can run in a subdirectory or on its own static host. The parent Game9K build copies it to `/play/rockies-explorer/`. Rebuild `web/` after editing `src/` and commit both together. Runtime license notices are in `public/THIRD-PARTY-LICENSES.txt` and are copied into the release.
 
 Nine rule tests cover full three-badge solutions to every expedition, ascent/descent costs, atomic invalid actions, immutable history for undo, single-use sketches, limited shelter/tea recovery, final-day win/loss boundaries, stranded-state detection, and scoring. Svelte check verifies the complete UI; production build bundles the runtime.
 
@@ -88,4 +88,4 @@ Banff and Jasper are inland Canadian Rockies destinations in Alberta, not locati
 - [Svelte — Derived state](https://svelte.dev/docs/svelte/$derived), consulted 23 November 2026. Reactive state is derived without side effects.
 - [Vite — Building for production](https://vite.dev/guide/build.html). The app uses `base: './'` and a locked local bundle.
 
-All game artwork, maps, dialogue and puzzle data were created for FunApps. No external imagery is used.
+All game artwork, maps, dialogue and puzzle data were created for Game9K. No external imagery is used.

@@ -216,7 +216,7 @@ export function LastBoat() {
           <div className="menu-scrim absolute inset-0" />
           <div className="relative flex h-full max-w-xl flex-col justify-end p-6 pb-10 sm:justify-center sm:p-12">
             <p className="text-xs tracking-[0.22em] text-accent uppercase">
-              FunApps · Gros Morne
+              Game9K · Gros Morne
             </p>
             <h1 className="mt-3 font-display text-6xl leading-none font-semibold sm:text-7xl">
               Last Boat

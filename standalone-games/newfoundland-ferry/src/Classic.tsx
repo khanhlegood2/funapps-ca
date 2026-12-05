@@ -180,7 +180,7 @@ function SeaScene({ arrived = false }: { arrived?: boolean }) {
 }
 function readProgress(): number[] {
   try {
-    const p = JSON.parse(localStorage.getItem("funapps-ferry-medals") || "[]");
+    const p = JSON.parse(localStorage.getItem("game9k-ferry-medals") || "[]");
     return manifests.map((_, i) =>
       Array.isArray(p) && Number.isInteger(p[i]) && p[i] >= 0 && p[i] <= 3
         ? p[i]
@@ -291,7 +291,7 @@ export default function Classic() {
     next[level] = Math.max(next[level] || 0, medal(m, moves, hints));
     setProgress(next);
     try {
-      localStorage.setItem("funapps-ferry-medals", JSON.stringify(next));
+      localStorage.setItem("game9k-ferry-medals", JSON.stringify(next));
     } catch {
       /* Play still works without storage. */
     }
@@ -331,8 +331,8 @@ export default function Classic() {
     <div className="app">
       <header className="topbar">
         <a href="./">Play boarding rush</a>
-        <a href="https://funapps.ca/" className="brand">
-          FUNAPPS <span>/ MARITIME ARCADE</span>
+        <a href="https://game9k.netlify.app/" className="brand">
+          GAME9K <span>/ MARITIME ARCADE</span>
         </a>
         <button
           onClick={() => setHelp(!help)}

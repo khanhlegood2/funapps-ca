@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch, nextTick } from 'vue';
 import { stops, routes, stopById, options, newGame, travel, act, reason, actionReason, score, type State, type Action, type Route } from './engine';
-const saveKey='funapps-canada-roadtrip-v1';
+const saveKey='game9k-canada-roadtrip-v1';
 function load():State {
  try { const s=JSON.parse(localStorage.getItem(saveKey)||'null');
   if(s && stops.some(n=>n.id===s.location) && ['ready','active','won','ended'].includes(s.status) && ['days','fuel','money','energy','condition'].every(k=>Number.isFinite(s[k])&&s[k]>=0) && ['visited','cards'].every(k=>Array.isArray(s[k])&&s[k].every((id:string)=>stops.some(n=>n.id===id))) && Array.isArray(s.journal)&&s.journal.every((j:unknown)=>typeof j==='string')&&typeof s.message==='string')return s;
@@ -31,7 +31,7 @@ function end(){state.value={...state.value,status:'ended',message:'You called it
 
 <template>
  <div class="shell" :inert="modalOpen">
-  <header class="topbar"><a href="https://funapps.ca" class="brand"><span class="brand-mark">f.</span> FunApps</a><div class="top-actions"><span class="edition">THE GREAT CANADIAN ROAD TRIP</span><a class="text-button" href="./">Quick play</a><button class="text-button" @click="help=true">How to play</button><button class="text-button" @click="confirmRestart=true">New trip</button></div></header>
+  <header class="topbar"><a href="https://game9k.netlify.app" class="brand"><span class="brand-mark">f.</span> Game9K</a><div class="top-actions"><span class="edition">THE GREAT CANADIAN ROAD TRIP</span><a class="text-button" href="./">Quick play</a><button class="text-button" @click="help=true">How to play</button><button class="text-button" @click="confirmRestart=true">New trip</button></div></header>
   <main>
    <section class="heading"><div><p class="eyebrow">A LITTLE PLANNING. A LOT OF OPEN ROAD.</p><h1>Postcards <em>from Canada</em><span class="maple">✦</span></h1><p class="subtitle">Vancouver to St. John’s. Make the miles mean something.</p></div><div class="trip-badge"><span>YOUR TRAVEL JOURNAL</span><strong>{{ state.cards.length }} <small>{{ state.cards.length === 1 ? 'postcard' : 'postcards' }}</small></strong><button @click="cardView=true">Open collection</button></div></section>
    <section class="dashboard" aria-label="Trip supplies">

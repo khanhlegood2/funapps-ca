@@ -26,7 +26,7 @@ A six-round turn-based causeway puzzle inspired by the Bay of Fundy. Sail-free, 
 ## Technology and delivery
 
 - Native JavaScript modules, **Web Components** (`<fundy-game>`), and a procedural **SVG** archipelago. No framework, Canvas, WebGL, external runtime, or API service.
-- Deployment entry point: `web/index.html`. Copy the whole `web/` directory unchanged. All local URLs are relative; suitable for `https://funapps.ca/play/fundy-tidekeeper/` or a standalone origin.
+- Deployment entry point: `web/index.html`. Copy the whole `web/` directory unchanged. All local URLs are relative; suitable for `https://game9k.netlify.app/play/fundy-tidekeeper/` or a standalone origin.
 - Source and deployable files are the same. **No build step or dependencies.**
 - Run tests: `npm test` in this directory, or `npm test --prefix standalone-games/fundy-tidekeeper` from the repository root.
 - For local play, serve `web/` with an HTTP static server; native modules cannot be loaded reliably from `file://`.

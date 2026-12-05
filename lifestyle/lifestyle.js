@@ -54,7 +54,7 @@
   form.hidden=false;
   if(slug==='canadian-finds'){
     let saved;
-    try{const raw=JSON.parse(localStorage.getItem('funapps-gift-shortlist')||'[]');saved=new Set(Array.isArray(raw)?raw:[]);}catch{saved=new Set();}
+    try{const raw=JSON.parse(localStorage.getItem('game9k-gift-shortlist')||'[]');saved=new Set(Array.isArray(raw)?raw:[]);}catch{saved=new Set();}
     const total=document.querySelector('#shortlist-total');
     function drawTotal(){
       const picks=records.filter(r=>saved.has(r.dataset.id));
@@ -65,7 +65,7 @@
       const box=row.querySelector('.shortlist');box.checked=saved.has(row.dataset.id);
       box.addEventListener('change',()=>{
         if(box.checked)saved.add(row.dataset.id);else saved.delete(row.dataset.id);
-        try{localStorage.setItem('funapps-gift-shortlist',JSON.stringify([...saved]));}catch{}
+        try{localStorage.setItem('game9k-gift-shortlist',JSON.stringify([...saved]));}catch{}
         drawTotal();
       });
     }

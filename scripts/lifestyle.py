@@ -107,7 +107,7 @@ def publish(dist, base, page_head, apps):
             title = app["name"] + (" in " + region if region else "")
             description = app["description"] if not region else f"Choose a 30-, 60- or 90-minute outing around {region} with a walking idea, a small challenge and the official visitor link."
             schema = {"@context":"https://schema.org","@type":"WebApplication","name":title,"url":canonical,"description":description,"applicationCategory":"LifestyleApplication","operatingSystem":"Any","inLanguage":"en-CA"}
-            head = page_head(title+" | FunApps", description, canonical, schema)
+            head = page_head(title+" | Game9K", description, canonical, schema)
             head = head.replace('</head>', '<link rel="stylesheet" href="/lifestyle.css"><script src="/lifestyle.js" defer></script></head>')
             heading = "Go out" if app["section"] == "Go out" else "Find a deal"
             heading_key = "nav.goOut" if heading == "Go out" else "nav.findDeal"
@@ -134,6 +134,6 @@ def publish(dist, base, page_head, apps):
 <p class="source-note" id="source-note">{escape(note)}</p>{summary}<p id="count" role="status"></p>
 <div class="results">{cards}</div><p id="no-results" hidden>No matches for these choices. Try another filter or reset.</p>
 <script type="application/json" id="app-state">{json.dumps(state)}</script>
-<footer class="app-footer"><a href="/games/{app['related_game']['slug']}/">Try {escape(app['related_game']['name'])}</a><a href="/" data-i18n="brand.home">Trang chủ funapps.ca</a><a href="/#{heading.lower().replace(" ","-")}">More ways to {heading.lower()}</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer></main></body></html>'''
+<footer class="app-footer"><a href="/games/{app['related_game']['slug']}/">Try {escape(app['related_game']['name'])}</a><a href="/" data-i18n="brand.home">Trang chủ Game9K</a><a href="/#{heading.lower().replace(" ","-")}">More ways to {heading.lower()}</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer></main></body></html>'''
             (destination / "index.html").write_text(head + markup)
         apply_favicons(slug, root)

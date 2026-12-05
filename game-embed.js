@@ -7,7 +7,7 @@
   function reportHeight() {
     const height = Math.ceil(document.body.getBoundingClientRect().height);
     if (height > 0 && height !== lastHeight) {
-      window.parent.postMessage({type: 'funapps:game-height', height}, 'https://coolcode.ca');
+      window.parent.postMessage({type: 'game9k:game-height', height}, 'https://coolcode.ca');
       lastHeight = height;
     }
   }

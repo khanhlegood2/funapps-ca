@@ -6,7 +6,7 @@
   const title = document.getElementById('dialog-title');
   const filterNote = document.getElementById('filter-note');
   let lastTrigger;
-  const i18n = window.FunI18n;
+  const i18n = window.Game9KI18n;
   const FALLBACK = {
     'app.loadError': 'The activities could not load. Please refresh and try again.',
     'app.activity': 'activity',
@@ -36,12 +36,12 @@
   function savedNote() {
     return storageAvailable ? t('app.savedBrowser') : t('app.savedVisit');
   }
-  if (!window.FunGames || !Array.isArray(window.FunGames.list)) {
+  if (!window.Game9KGames || !Array.isArray(window.Game9KGames.list)) {
     grid.textContent = t('app.loadError');
     return;
   }
-  const games = window.FunGames.list;
-  const storageKey = 'funapps-favorites-v1';
+  const games = window.Game9KGames.list;
+  const storageKey = 'game9k-favorites-v1';
   let favorites = new Set();
   let storageAvailable = true;
   try {
@@ -61,7 +61,7 @@
     }
     lastTrigger = trigger || document.activeElement;
     title.textContent = game.title;
-    window.FunGames.mount(game.id, container);
+    window.Game9KGames.mount(game.id, container);
     dialog.showModal();
     document.getElementById('close-dialog').focus();
   }
@@ -127,8 +127,8 @@
     render();
   }));
   render();
-  document.addEventListener('funapps:languagechange', render);
+  document.addEventListener('game9k:languagechange', render);
   document.getElementById('surprise').addEventListener('click', event => { const pool = games.filter(matches); if (pool.length) openGame(pool[Math.floor(Math.random() * pool.length)], event.currentTarget); else filterNote.textContent = t('app.surpriseEmpty'); });
   document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
-  dialog.addEventListener('close', () => { window.FunGames.unmount(container); if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus(); });
+  dialog.addEventListener('close', () => { window.Game9KGames.unmount(container); if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus(); });
 })();

@@ -10,10 +10,10 @@
  const jumpInput=createJumpInput(act);
  function togglePause(){run=run.mode==='paused'?resumeRun(run):pauseRun(run);}
  onMount(()=>{
-  try{best=Number(localStorage.getItem('funapps-rockies-run-best'))||0;}catch{}
+  try{best=Number(localStorage.getItem('game9k-rockies-run-best'))||0;}catch{}
   reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
   let last=performance.now(),raf=0;
-  const draw=(now:number)=>{const before=run.mode;run=tickRun(run,(now-last)/1000);last=now;if(before==='playing'&&(run.mode==='won'||run.mode==='over')&&points>best){best=points;try{localStorage.setItem('funapps-rockies-run-best',String(best));}catch{}}raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
+  const draw=(now:number)=>{const before=run.mode;run=tickRun(run,(now-last)/1000);last=now;if(before==='playing'&&(run.mode==='won'||run.mode==='over')&&points>best){best=points;try{localStorage.setItem('game9k-rockies-run-best',String(best));}catch{}}raf=requestAnimationFrame(draw);};raf=requestAnimationFrame(draw);
   const keys=(e:KeyboardEvent)=>{if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.target instanceof HTMLAnchorElement)return;if(e.code==='Space'&&e.target instanceof HTMLElement&&e.target.closest('button,input,select,textarea'))return;if(['Space','ArrowUp','KeyW'].includes(e.code)){e.preventDefault();if(!e.repeat)act();}if(['KeyP','Escape'].includes(e.code)){e.preventDefault();if(!e.repeat)togglePause();}};
   const hide=()=>{if(document.hidden)run=pauseRun(run);};const blur=()=>run=pauseRun(run);
   window.addEventListener('keydown',keys);window.addEventListener('blur',blur);document.addEventListener('visibilitychange',hide);
@@ -22,9 +22,9 @@
  });
 </script>
 
-<svelte:head><title>Westward: Mountain Run — FunApps</title></svelte:head>
+<svelte:head><title>Westward: Mountain Run — Game9K</title></svelte:head>
 <main class="mountain-game">
- <header><a href="https://funapps.ca/" aria-label="Back to FunApps">f<span>FunApps</span></a><div><h1>Westward<span>Mountain Run</span></h1></div><a class="planner" href="?mode=planner">Trail planner</a></header>
+ <header><a href="https://game9k.netlify.app/" aria-label="Back to Game9K">f<span>Game9K</span></a><div><h1>Westward<span>Mountain Run</span></h1></div><a class="planner" href="?mode=planner">Trail planner</a></header>
  <div class="playfield" bind:this={frame}>
   <button class="world" onpointerdown={jumpInput.pointerDown} onkeydown={jumpInput.keyDown} onclick={jumpInput.click} aria-label="Mountain trail. Tap to jump over rocks and collect postcards.">
    <svg viewBox={`0 0 ${width} ${height}`} preserveAspectRatio="xMidYMid meet" role="img" aria-label="A running hiker on an animated mountain trail. Golden postcards are good; rocks need a jump.">

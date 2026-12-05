@@ -8,7 +8,7 @@
   const empty = document.querySelector('#arcade-empty');
   const reset = document.querySelector('#arcade-reset');
   if (!grid || !controls || !search || !category || !count || !empty) return;
-  const i18n = window.FunI18n;
+  const i18n = window.Game9KI18n;
   const FALLBACK = {
     'catalogue.game': 'game',
     'catalogue.games': 'games',
@@ -56,7 +56,7 @@
     update();
     search.focus();
   });
-  document.addEventListener('funapps:languagechange', update);
+  document.addEventListener('game9k:languagechange', update);
   controls.hidden = false;
   update();
 })();

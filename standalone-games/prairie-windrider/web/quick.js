@@ -2,7 +2,7 @@ import p5 from './vendor/p5.esm.js';
 import {fresh,begin,pause,resume,target,steer,tick,ROUND_SECONDS,PLAYER_Y,windAt,stars} from './quick-engine.mjs';
 const $=id=>document.getElementById(id),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let state=tick(fresh(),.01),best=0,previousMode='',uiClock=0,held={left:false,right:false};
-try{best=Number(localStorage.getItem('funapps:prairie:quick-best'))||0;}catch{}
+try{best=Number(localStorage.getItem('game9k:prairie:quick-best'))||0;}catch{}
 function announce(s){$('announce').textContent=s;}
 function start(){state=begin();held={left:false,right:false};update();announce('Mail run started. Steer into gold envelopes; avoid red hay bales.');$('canvas').focus({preventScroll:true});}
 function togglePause(){if(state.mode==='playing'){state=pause(state);held={left:false,right:false};announce('Mail run paused.');}else if(state.mode==='paused'){state=resume(state);announce('Mail run resumed.');}update();}
@@ -12,7 +12,7 @@ function update(){
  $('hint').hidden=['finished','paused'].includes(state.mode);$('hint').textContent=state.time<6||state.mode==='demo'?'Steer into the gold envelopes':state.invulnerable?'Just a bump. Keep sailing!':'Catch the post · Dodge the red bales';
  $('wind-arrow').textContent=windAt(state.time)>0?'≋ ›':'‹ ≋';
  if(state.mode==='finished'&&previousMode!=='finished'){
-  best=Math.max(best,state.score);try{localStorage.setItem('funapps:prairie:quick-best',String(best));}catch{}
+  best=Math.max(best,state.score);try{localStorage.setItem('game9k:prairie:quick-best',String(best));}catch{}
   $('medals').textContent='✦'.repeat(stars(state));$('medals').setAttribute('aria-label',`${stars(state)} of 3 stamps`);$('result-title').textContent=state.mail>=24?'The post is flying!':'A fine bit of sailing.';$('result-score').textContent=`${state.mail} postcards · ${state.score.toLocaleString()} points`;$('best').textContent=`Personal best ${best.toLocaleString()} · ${state.bumps} ${state.bumps===1?'bump':'bumps'}`;announce(`Round complete. ${state.mail} postcards, ${state.score} points and ${stars(state)} stamps.`);
  }
  previousMode=state.mode;

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static FunApps hub from its editable catalogue. No dependencies."""
+"""Build the static Game9K hub from its editable catalogue. No dependencies."""
 
 import html
 import os
@@ -26,8 +26,8 @@ PACKET_FILES = ("index.html", "app.js", "styles.css", "engine.js", "scene.js")
 BLACK_FRIDAY_PATH = "/articles/avro-arrow-black-friday/"
 BLACK_FRIDAY_PUBLISHED = "2026-11-26"
 INFO_PAGES = {
-    "privacy": ("Privacy at FunApps", "How FunApps handles browser saves, hosting, analytics and advertising."),
-    "contact": ("About & contact", "Meet the developer behind FunApps and get in touch about a game, correction or collaboration."),
+    "privacy": ("Privacy at Game9K", "How Game9K handles browser saves, hosting, analytics and advertising."),
+    "contact": ("About & contact", "Meet the developer behind Game9K and get in touch about a game, correction or collaboration."),
 }
 
 
@@ -110,7 +110,7 @@ def analytics_tag():
         return ""
     validate_url(url, "UMAMI_SCRIPT_URL")
     website_id = UUID(website)
-    return f'<script defer src="{esc(url)}" data-website-id="{website_id}" data-domains="funapps.ca,www.funapps.ca" data-do-not-track="true"></script>'
+    return f'<script defer src="{esc(url)}" data-website-id="{website_id}" data-domains="game9k.netlify.app" data-do-not-track="true"></script>'
 
 
 def game_card(game, source="arcade"):
@@ -150,7 +150,7 @@ def page_head(title, description, canonical, data=None, *, analytics=True, previ
 <link rel="canonical" href="{esc(canonical)}"><meta name="theme-color" content="#253f36">
 <meta property="og:type" content="website"><meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(description)}"><meta property="og:url" content="{esc(canonical)}">
-<meta property="og:site_name" content="FunApps"><meta name="twitter:card" content="{'summary_large_image' if wide else 'summary'}">
+<meta property="og:site_name" content="Game9K"><meta name="twitter:card" content="{'summary_large_image' if wide else 'summary'}">
 {preview}
 <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48 64x64 128x128 256x256">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="96x96">
@@ -158,7 +158,7 @@ def page_head(title, description, canonical, data=None, *, analytics=True, previ
 <script src="/i18n.js" defer></script>
 {('<script type="application/ld+json">' + json_ld(data) + '</script>') if data else ''}
 </head><body><a class="skip-link" href="#main" data-i18n="detail.skip">Bỏ qua tới nội dung</a>
-<header class="site-header"><div class="header-inner detail-header"><a class="brand" href="/" aria-label="Trang chủ funapps.ca" data-i18n-aria-label="brand.home"><span class="brand-mark" aria-hidden="true">✳</span> funapps<span>.ca</span></a><div class="header-actions"><a href="/#arcade" data-i18n="detail.allGames">Tất cả trò chơi</a><div class="lang-switcher"><button type="button" class="lang-toggle" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ: Tiếng Việt" lang="vi"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current" id="lang-current">VI</span><span class="lang-chevron" aria-hidden="true">▾</span></button><div class="lang-menu" id="lang-menu" role="menu" aria-label="Ngôn ngữ" hidden></div></div></div></div></header>'''
+<header class="site-header"><div class="header-inner detail-header"><a class="brand" href="/" aria-label="Trang chủ Game9K" data-i18n-aria-label="brand.home"><span class="brand-mark" aria-hidden="true">✳</span> Game9K</a><div class="header-actions"><a href="/#arcade" data-i18n="detail.allGames">Tất cả trò chơi</a><div class="lang-switcher"><button type="button" class="lang-toggle" id="lang-toggle" aria-haspopup="true" aria-expanded="false" aria-label="Chọn ngôn ngữ: Tiếng Việt" lang="vi"><span class="lang-globe" aria-hidden="true">🌐</span><span class="lang-current" id="lang-current">VI</span><span class="lang-chevron" aria-hidden="true">▾</span></button><div class="lang-menu" id="lang-menu" role="menu" aria-label="Ngôn ngữ" hidden></div></div></div></div></header>'''
 
 
 def detail_page(config, game, games, apps=()):
@@ -168,14 +168,14 @@ def detail_page(config, game, games, apps=()):
     preview_url = f"{base}/previews/{game['slug']}{preview.suffix}"
     data = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "@id": canonical, "url": canonical,
-         "name": game["name"] + " | FunApps", "description": game["description"],
+         "name": game["name"] + " | Game9K", "description": game["description"],
          "mainEntity": {"@id": canonical + "#game"}},
         {"@type": "VideoGame", "@id": canonical + "#game", "name": game["name"],
          "description": game["description"], "url": game["url"],
          "image": preview_url,
          "gamePlatform": "Web browser", "applicationCategory": "Game"},
         {"@type": "BreadcrumbList", "itemListElement": [
-            {"@type": "ListItem", "position": 1, "name": "FunApps", "item": base + "/"},
+            {"@type": "ListItem", "position": 1, "name": "Game9K", "item": base + "/"},
             {"@type": "ListItem", "position": 2, "name": game["name"], "item": canonical}]}]}
     source_link = ""
     if sources := game.get("data_sources"):
@@ -194,12 +194,12 @@ def detail_page(config, game, games, apps=()):
                   if game["slug"] == "avro-arrow" else "")
     related = sorted((other for other in games if other["slug"] != game["slug"]),
                      key=lambda other: other["category"] != game["category"])[:3]
-    return page_head(game["name"] + " — Play online | FunApps", game["description"], canonical, data,
+    return page_head(game["name"] + " — Play online | Game9K", game["description"], canonical, data,
                      preview_url=preview_url, preview_alt=f"Artwork for {game['name']}", wide=preview.stem == "og") + f'''
 <main id="main" class="detail-main">
-<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">FunApps</a><span aria-hidden="true">/</span><span>{esc(game['name'])}</span></nav>
+<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/">Game9K</a><span aria-hidden="true">/</span><span>{esc(game['name'])}</span></nav>
 <section class="detail-hero">
-<div class="detail-copy"><p class="eyebrow">{esc(game['category'])} · <span data-i18n="detail.gameEyebrow">Một trò chơi FunApps</span></p>
+<div class="detail-copy"><p class="eyebrow">{esc(game['category'])} · <span data-i18n="detail.gameEyebrow">Một trò chơi Game9K</span></p>
 <h1>{esc(game['name'])}</h1><p class="detail-description">{esc(game['description'])}</p>
 <div class="guide-actions" data-share-guide="{game['slug']}">
 <a data-umami-event="game-launch" data-umami-event-game="{game['slug']}" data-umami-event-source="guide" class="button button-dark detail-play" href="{esc(game['url'])}" data-i18n-template="detail.playGame" data-i18n-name="{esc(game['name'])}">Chơi {esc(game['name'])}</a>
@@ -210,7 +210,7 @@ def detail_page(config, game, games, apps=()):
 <div class="detail-art" style="--card-color: {game['color']}" aria-hidden="true"><img src="/icons/{game['slug']}.png" alt="" width="128" height="128"><span class="detail-art-label" data-i18n="detail.artLabel">Một chút thời gian, thật xứng đáng.</span></div>
 </section>{controls}
 <section class="detail-related" aria-labelledby="more-title"><p class="eyebrow" data-i18n="detail.keepGoing">Tiếp tục niềm vui</p><h2 id="more-title" data-i18n="detail.oneMore">Thêm một ván nữa?</h2><div class="arcade-grid">{''.join(game_card(other, "related") for other in related)}</div></section>
-</main><footer class="detail-footer"><a href="/" data-i18n="detail.backAll">Quay lại tất cả FunApps</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a><a href="https://coolcode.ca/" data-i18n="detail.exploreCoolCode">Khám phá CoolCode</a></footer>
+</main><footer class="detail-footer"><a href="/" data-i18n="detail.backAll">Quay lại tất cả Game9K</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a><a href="https://coolcode.ca/" data-i18n="detail.exploreCoolCode">Khám phá CoolCode</a></footer>
 <script type="module" src="/share.mjs"></script></body></html>'''
 
 
@@ -223,9 +223,9 @@ def black_friday_page(base, games, ads=None):
             "headline": headline, "description": description, "url": canonical,
             "mainEntityOfPage": canonical, "datePublished": BLACK_FRIDAY_PUBLISHED,
             "dateModified": BLACK_FRIDAY_PUBLISHED, "inLanguage": "en-CA",
-            "author": {"@type": "Organization", "name": "FunApps", "url": base + "/"},
-            "publisher": {"@type": "Organization", "name": "FunApps", "url": base + "/"}}
-    head = page_head("Canada’s Other Black Friday: The Avro Arrow, 1959 | FunApps",
+            "author": {"@type": "Organization", "name": "Game9K", "url": base + "/"},
+            "publisher": {"@type": "Organization", "name": "Game9K", "url": base + "/"}}
+    head = page_head("Canada’s Other Black Friday: The Avro Arrow, 1959 | Game9K",
                      description, canonical, data)
     head = head.replace('property="og:type" content="website"', 'property="og:type" content="article"')
     head = head.replace("</head>", f'<meta property="article:published_time" content="{BLACK_FRIDAY_PUBLISHED}">\n</head>')
@@ -242,8 +242,9 @@ def sitemap_urls(config, games, apps=None):
     if apps is None:
         apps = lifestyle.read("apps.json")
     urls.extend(base + path for path in lifestyle.routes(apps))
-    # A verified funapps.ca domain property covers these subdomains, but not
-    # unrelated netlify.app hostnames. Keep those launch links out of this sitemap.
+    # Only launch URLs on the hub host (game9k.netlify.app) belong in this
+    # sitemap. External game hosts (funapps.ca subdomains, other netlify.app
+    # projects) stay out.
     for game in games:
         target = urlsplit(game["url"]).hostname
         if game.get("include_play_url_in_sitemap") and (target == host or target.endswith("." + host)):
@@ -299,8 +300,8 @@ def build():
         body = (ROOT / "publisher" / (slug + ".html")).read_text(encoding="utf-8")
         if slug == "privacy":
             body = publisher.privacy_body(body, bool(analytics_tag()), ads)
-        head = page_head(title + " | FunApps", description, f"{base}/{slug}/", analytics=False)
-        footer = '<footer class="detail-footer"><a href="/" data-i18n="brand.home">Trang chủ funapps.ca</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer>'
+        head = page_head(title + " | Game9K", description, f"{base}/{slug}/", analytics=False)
+        footer = '<footer class="detail-footer"><a href="/" data-i18n="brand.home">Trang chủ Game9K</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer>'
         (destination / "index.html").write_text(head + body + footer + "</body></html>", encoding="utf-8")
     for name in PUBLIC_FILES:
         shutil.copy2(ROOT / name, DIST / name)
@@ -335,7 +336,7 @@ def build():
             page = (play_dir / "index.html").read_text()
             page = page.replace("<!-- OPTIONAL_GAME_ANALYTICS -->", analytics_tag())
             page = re.sub(r'<link\b[^>]*rel=[\"\']canonical[\"\'][^>]*>\s*', '', page, flags=re.I)
-            page = page.replace("</head>", f'<link rel="canonical" href="{esc(game["url"])}">\n<meta name="funapps-game-id" content="{game["slug"]}">\n</head>', 1)
+            page = page.replace("</head>", f'<link rel="canonical" href="{esc(game["url"])}">\n<meta name="game9k-game-id" content="{game["slug"]}">\n</head>', 1)
             (play_dir / "index.html").write_text(page)
     story = DIST / BLACK_FRIDAY_PATH.strip("/")
     story.mkdir(parents=True)
@@ -374,9 +375,9 @@ def build():
     for slug in ("harbour-lights", "yesterdays-internet"):
         headers += f"/play/{slug}/*\n  Content-Security-Policy: frame-ancestors 'self' https://coolcode.ca\n"
     (DIST / "_headers").write_text(headers)
-    missing = page_head("Page not found | FunApps", "That page is missing. Find your next game at FunApps.", base + "/404.html")
+    missing = page_head("Page not found | Game9K", "That page is missing. Find your next game at Game9K.", base + "/404.html")
     missing = missing.replace("</head>", '<meta name="robots" content="noindex">\n</head>')
-    (DIST / "404.html").write_text(missing + '<main id="main" class="detail-main missing-page"><p class="eyebrow">404 · A wrong turn</p><h1 data-i18n="detail.missingTitle">Trang này không tồn tại.</h1><p data-i18n="detail.missingBody">Vẫn còn rất nhiều trò để chơi. Quay lại danh sách trò chơi và chọn một trò hay.</p><a class="button button-dark" href="/" data-i18n="detail.missingButton">Quay lại FunApps</a></main></body></html>')
+    (DIST / "404.html").write_text(missing + '<main id="main" class="detail-main missing-page"><p class="eyebrow">404 · A wrong turn</p><h1 data-i18n="detail.missingTitle">Trang này không tồn tại.</h1><p data-i18n="detail.missingBody">Vẫn còn rất nhiều trò để chơi. Quay lại danh sách trò chơi và chọn một trò hay.</p><a class="button button-dark" href="/" data-i18n="detail.missingButton">Quay lại Game9K</a></main></body></html>')
     print(f"Built {len(games)} game pages and {len(sitemap_urls(config, games))} sitemap URLs in dist/")
 
 

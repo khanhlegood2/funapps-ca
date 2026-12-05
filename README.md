@@ -1,12 +1,12 @@
-# funapps.ca
+# Game9K
 
-A little corner of the internet for casual games, curious detours, and feel-good fun. Built for funapps.ca with Canada in mind.
+A little corner of the internet for casual games, curious detours, and feel-good fun. Built for Game9K with Canada in mind.
 
 The public Netlify hub includes a configurable directory of standalone games, the original local activities below, and a central sitemap. The original games retain their own hosting; regional games are bundled into this hub at `/play/<slug>/`. Every catalogue game also gets a descriptive page.
 
-## Publish the FunApps hub on Netlify
+## Publish the Game9K hub on Netlify
 
-The production project is **funapps-hub**, with the Netlify address <https://funapps-hub.netlify.app/> and canonical domain <https://funapps.ca/>. Connect this repository in Netlify; `netlify.toml` supplies the build command `python3 build.py` and publish directory `dist`.
+The production project is **game9k**, with the Netlify address <https://game9k.netlify.app/> and canonical domain <https://game9k.netlify.app/>. Connect this repository in Netlify; `netlify.toml` supplies the build command `python3 build.py` and publish directory `dist`.
 
 To preview the exact static output locally:
 
@@ -26,15 +26,15 @@ Open <http://localhost:8080/>. Python 3 is the only build dependency. The build 
 
 The Netlify output does not include the optional multiplayer Node server or its UI. Those sources are retained for a separate Node deployment; Netlify static hosting cannot run its persistent rooms and Server-Sent Events server.
 
-Add **funapps.ca** and **www.funapps.ca** as domains on this Netlify project before changing DNS. With external DNS, use the target Netlify recommends for the apex; if your DNS provider only supports an A record, the fallback is `@ A 75.2.60.5`. Use `www CNAME funapps-hub.netlify.app`. Keep existing game subdomains pointed at their own projects. In particular, do not point Donair or Clams at this hub.
+The hub runs on the Netlify address `https://game9k.netlify.app/` without custom-domain DNS setup. The build still emits an HTTPS `www.funapps.ca` redirect to that address so old links keep working. Keep existing game subdomains pointed at their own projects. In particular, do not point Donair or Clams at this hub.
 
-Submit **https://funapps.ca/sitemap.xml** in the verified `funapps.ca` Google Search Console domain property once the domain serves this deployment. It contains the hub, game detail pages, the bundled games, Packet Trace, and the verified game subdomains listed in the catalogue. The foreign `netlify.app` game URLs remain working play links but are excluded from this domain's sitemap. A sitemap helps discovery; it does not guarantee indexing.
+Submit **https://game9k.netlify.app/sitemap.xml** in the verified `game9k.netlify.app` Google Search Console domain property once the domain serves this deployment. It contains the hub, game detail pages, the bundled games, Packet Trace, and the verified game subdomains listed in the catalogue. The foreign `netlify.app` game URLs remain working play links but are excluded from this domain's sitemap. A sitemap helps discovery; it does not guarantee indexing.
 
 ## Languages
 
-The header toggle offers 12 languages — Tiếng Việt (default), English, Français, Español, 中文, 日本語, 한국어, Deutsch, Português, Русский, العربية (right-to-left), and हिन्दी. The choice persists in `localStorage` under `funapps-lang-v1` and sets `<html lang>` and `dir` accordingly.
+The header toggle offers 12 languages — Tiếng Việt (default), English, Français, Español, 中文, 日本語, 한국어, Deutsch, Português, Русский, العربية (right-to-left), and हिन्दी. The choice persists in `localStorage` under `game9k-lang-v1` and sets `<html lang>` and `dir` accordingly.
 
-`i18n.js` holds the dictionary (93 keys per language) and `i18n.css` styles the dropdown. Translatable chrome uses `data-i18n` (text), `data-i18n-html` (rich text), `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, plus `data-i18n-template` / `data-i18n-aria-template` with `data-i18n-name` for strings containing a game name. The homepage is server-rendered in Vietnamese so the default shows without a flash; `app.js` and `catalogue.js` re-render their dynamic strings on the `funapps:languagechange` event. Game titles, descriptions, and long-form article bodies stay as published.
+`i18n.js` holds the dictionary (93 keys per language) and `i18n.css` styles the dropdown. Translatable chrome uses `data-i18n` (text), `data-i18n-html` (rich text), `data-i18n-placeholder`, `data-i18n-aria-label`, `data-i18n-alt`, `data-i18n-title`, plus `data-i18n-template` / `data-i18n-aria-template` with `data-i18n-name` for strings containing a game name. The homepage is server-rendered in Vietnamese so the default shows without a flash; `app.js` and `catalogue.js` re-render their dynamic strings on the `game9k:languagechange` event. Game titles, descriptions, and long-form article bodies stay as published.
 
 ## Favicon
 
@@ -65,19 +65,19 @@ Run the focused build checks with `python3 -m unittest test_build.py`.
 
 ## Harbour Lights
 
-The FunApps homepage features [Harbour Lights](https://funapps.ca/play/harbour-lights/). Its source lives in `standalone-games/harbour-lights/`. The round data comes from CoolCode's [Lightkeeper](https://coolcode.ca/lightkeeper/) and the Canadian Coast Guard List of Lights. The game shows the record for each round at the reveal.
+The Game9K homepage features [Harbour Lights](https://game9k.netlify.app/play/harbour-lights/). Its source lives in `standalone-games/harbour-lights/`. The round data comes from CoolCode's [Lightkeeper](https://coolcode.ca/lightkeeper/) and the Canadian Coast Guard List of Lights. The game shows the record for each round at the reveal.
 
-To verify the checked-in deck, run `python3 scripts/import_harbour_lights.py --check`. For an offline check, add `--checkout /path/to/lightkeeper` with the pinned revision available locally. To refresh it, review the identifiers and revision in the importer, confirm each listed timing and correction edition, regenerate the deck and run the game's tests. The ordinary FunApps build uses the saved deck.
+To verify the checked-in deck, run `python3 scripts/import_harbour_lights.py --check`. For an offline check, add `--checkout /path/to/lightkeeper` with the pinned revision available locally. To refresh it, review the identifiers and revision in the importer, confirm each listed timing and correction edition, regenerate the deck and run the game's tests. The ordinary Game9K build uses the saved deck.
 
 Run `node --test standalone-games/harbour-lights/rhythm.test.mjs` for timing and scoring checks. With Python Playwright and Chromium installed, run `python3 standalone-games/harbour-lights/test_browser.py http://localhost:8080` against the built site to play through three rounds with keyboard, mouse and touch.
 
 ## Yesterday’s Internet
 
-[Yesterday’s Internet](https://funapps.ca/play/yesterdays-internet/) uses dated bulletin-board listings, community-network records and Statistics Canada releases from [FreeNet Echo](https://coolcode.ca/freenet-echo/) and [Archive Shelf](https://coolcode.ca/archive-shelf/). The reveal links each answer to the CoolCode record and the original source.
+[Yesterday’s Internet](https://game9k.netlify.app/play/yesterdays-internet/) uses dated bulletin-board listings, community-network records and Statistics Canada releases from [FreeNet Echo](https://coolcode.ca/freenet-echo/) and [Archive Shelf](https://coolcode.ca/archive-shelf/). The reveal links each answer to the CoolCode record and the original source.
 
 Run `python3 scripts/import_yesterdays_internet.py --check` to verify the saved deck. Use `--freenet /path/to/freenet-echo --hub /path/to/jsdyer.github.io` to read the pinned revisions from local checkouts. Run `node --test standalone-games/yesterdays-internet/rounds.test.mjs` to check how the game pairs and orders records.
 
-CoolCode embeds the FunApps play pages for both data games. Adding `?embed=coolcode` in the CoolCode frame hides the arcade navigation and reports the game height to the parent as the player opens or closes a reveal.
+CoolCode embeds the Game9K play pages for both data games. Adding `?embed=coolcode` in the CoolCode frame hides the arcade navigation and reports the game height to the parent as the player opens or closes a reveal.
 
 ## Regional games
 
@@ -108,7 +108,7 @@ python3 build.py
 python3 -m unittest test_build.py
 ```
 
-Without `--install`, the script uses existing local dependencies. Buildless games skip the build step. New bundled entries must use `https://funapps.ca/play/<slug>/` as their URL. These routes work without new DNS records; the previous custom-domain setup list remains in `docs/FUNAPPS-AUDIT-2026-11-23.md`.
+Without `--install`, the script uses existing local dependencies. Buildless games skip the build step. New bundled entries must use `https://game9k.netlify.app/play/<slug>/` as their URL. These routes work without new DNS records; the previous custom-domain setup list remains in `docs/FUNAPPS-AUDIT-2026-11-23.md`.
 
 ## Activities
 
@@ -189,7 +189,7 @@ Every standalone game and Packet Trace keep four files in `game-icons/<slug>/`: 
 
 The nine inline activities use 96 px card images from `activity-icons/<activity-id>.png`. Add a matching file when registering another inline activity. The hub emits card art under `/icons/`. Static releases use `scripts/game_favicons.py`. For a standalone framework project, copy the generated favicon formats into its public assets and update its page head and any install icon. The regional rebuild script also reapplies them after regenerating framework bundles. Icon URLs are relative to each release, so they work at a `/play/` path, a Netlify address or a future custom subdomain. Existing game-specific SVG files remain available for old bookmarks, while page declarations prefer the new PNG/ICO files.
 
-Regenerate the sizes from the committed source images with `python scripts/render_game_icons.py` (Pillow is needed only for this artwork step; production builds still use Python's standard library). Keep the filenames stable. Google selects one favicon per hostname, so games under the same `funapps.ca` hostname retain the hub icon in Google Search even though browser tabs can show their own game icons.
+Regenerate the sizes from the committed source images with `python scripts/render_game_icons.py` (Pillow is needed only for this artwork step; production builds still use Python's standard library). Keep the filenames stable. Google selects one favicon per hostname, so games under the same `game9k.netlify.app` hostname retain the hub icon in Google Search even though browser tabs can show their own game icons.
 
 See [the current production inventory and audit](docs/FUNAPPS-AUDIT-2026-11-26.md), [the November 2026 domain setup guide](docs/FUNAPPS-AUDIT-2026-11-23.md) and [DNS mapping](docs/funapps-dns.csv). The hub keeps working Netlify launch URLs while new domains await setup. Once DNS and HTTPS are ready, `python scripts/activate_domains.py --apply` verifies each game identity, changes ready links and rebuilds the sitemap; commit and push afterward.
 
@@ -215,10 +215,10 @@ Game guides publish Open Graph and Twitter Card previews. The build uses a game'
 
 ## Publisher and advertising settings
 
-The hub publishes [/privacy/](https://funapps.ca/privacy/) and [/contact/](https://funapps.ca/contact/). The privacy text reflects the build’s analytics and advertising settings. Production builds and local builds with no Netlify context read the following optional public values. Netlify branch builds and deploy previews omit the integration.
+The hub publishes [/privacy/](https://game9k.netlify.app/privacy/) and [/contact/](https://game9k.netlify.app/contact/). The privacy text reflects the build’s analytics and advertising settings. Production builds and local builds with no Netlify context read the following optional public values. Netlify branch builds and deploy previews omit the integration.
 
 * For **site verification only**, set `ADSENSE_PUBLISHER_ID` to the publisher ID assigned to this account and rebuild. This adds the AdSense verification meta tag to the homepage and writes the authorized seller line to the root `ads.txt`. No Google script is needed for this step.
-* The optional manual placement is **only on the Avro Arrow article**. Before enabling it, obtain site approval, disable Auto ads in the AdSense account, publish the Google Privacy & messaging consent message for funapps.ca with the site's privacy URL, and configure its ad consent-mode purposes. Check which regions the message covers and configure any applicable US state messages in that account. The article requests its single manual unit only when Google's callback reports granted ad storage, ad user data and ad personalization. Unavailable, unconfigured or denied signals leave it hidden.
+* The optional manual placement is **only on the Avro Arrow article**. Before enabling it, obtain site approval, disable Auto ads in the AdSense account, publish the Google Privacy & messaging consent message for game9k.netlify.app with the site's privacy URL, and configure its ad consent-mode purposes. Check which regions the message covers and configure any applicable US state messages in that account. The article requests its single manual unit only when Google's callback reports granted ad storage, ad user data and ad personalization. Unavailable, unconfigured or denied signals leave it hidden.
 * Once the message and assigned unit are ready, set `ADSENSE_ARTICLE_SLOT` to the unit’s 10-digit slot and `ADSENSE_CMP` to `google-privacy-messaging`, then rebuild. Test grant, refusal, and reopening privacy choices against the real published account message. The Google library is loaded on that article to deliver the account's privacy message. Keep both settings unset for verification-only mode.
 
 [Google site verification](https://support.google.com/adsense/answer/7584263) · [Google Privacy & messaging](https://developers.google.com/funding-choices/fc-api-docs) · [Game page ad placements](https://support.google.com/adsense/answer/2768340)

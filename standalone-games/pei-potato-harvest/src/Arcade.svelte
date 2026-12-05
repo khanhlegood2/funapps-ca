@@ -21,19 +21,19 @@
     else if(event.code==='Space'&&!['BUTTON','A'].includes(el?.tagName)){event.preventDefault();if(farm.status==='ready'||farm.status==='finished')begin();else pause();}
   }
   onMount(()=>{
-    try{best=Math.max(0,Number(localStorage.getItem('funapps-pei-quick-best'))||0);}catch{}
+    try{best=Math.max(0,Number(localStorage.getItem('game9k-pei-quick-best'))||0);}catch{}
     const media=matchMedia('(prefers-reduced-motion: reduce)');reduced=media.matches;
     const motion=()=>reduced=media.matches;media.addEventListener('change',motion);
     const visibility=()=>{if(document.hidden)autoPause();};
     document.addEventListener('visibilitychange',visibility);window.addEventListener('blur',autoPause);
-    const loop=(now:number)=>{const dt=last?Math.min((now-last)/1000,.1):0;last=now;const status=farm.status;farm=tickHarvest(farm,dt);if(popPlot!==-1&&now>popUntil)popPlot=-1;if(status==='playing'&&farm.status==='finished'){best=Math.max(best,farm.score);try{localStorage.setItem('funapps-pei-quick-best',String(best));}catch{}}frame=requestAnimationFrame(loop);};frame=requestAnimationFrame(loop);
+    const loop=(now:number)=>{const dt=last?Math.min((now-last)/1000,.1):0;last=now;const status=farm.status;farm=tickHarvest(farm,dt);if(popPlot!==-1&&now>popUntil)popPlot=-1;if(status==='playing'&&farm.status==='finished'){best=Math.max(best,farm.score);try{localStorage.setItem('game9k-pei-quick-best',String(best));}catch{}}frame=requestAnimationFrame(loop);};frame=requestAnimationFrame(loop);
     return()=>{cancelAnimationFrame(frame);media.removeEventListener('change',motion);document.removeEventListener('visibilitychange',visibility);window.removeEventListener('blur',autoPause);};
   });
 </script>
 <svelte:window onkeydown={key}/>
-<svelte:head><title>PEI Potato Harvest — Red Soil Rush | FunApps</title><meta name="description" content="Potatoes are popping out of PEI’s red soil! Tap the golden potatoes, leave the rocks, and bring in a quick 45-second harvest."/></svelte:head>
+<svelte:head><title>PEI Potato Harvest — Red Soil Rush | Game9K</title><meta name="description" content="Potatoes are popping out of PEI’s red soil! Tap the golden potatoes, leave the rocks, and bring in a quick 45-second harvest."/></svelte:head>
 <div class="harvest-game" class:demo={farm.status==='ready'} class:paused={farm.status==='paused'} class:reduced>
-<header><a class="brand" href="https://funapps.ca/">f<span>.</span></a><div class="title"><p>PRINCE EDWARD ISLAND</p><h1>Potato Harvest<span>Red soil rush.</span></h1></div><a class="planner" href="?mode=planner">Season planner</a><button class="pause" onclick={pause} disabled={!['playing','paused'].includes(farm.status)}>{farm.status==='paused'?'Resume':'Pause'}</button></header>
+<header><a class="brand" href="https://game9k.netlify.app/">f<span>.</span></a><div class="title"><p>PRINCE EDWARD ISLAND</p><h1>Potato Harvest<span>Red soil rush.</span></h1></div><a class="planner" href="?mode=planner">Season planner</a><button class="pause" onclick={pause} disabled={!['playing','paused'].includes(farm.status)}>{farm.status==='paused'?'Resume':'Pause'}</button></header>
 <main>
   <section class="hud" aria-label="Harvest score"><div><span>TIME</span><strong>{time}<small>s</small></strong></div><div><span>POTATOES</span><strong>{farm.harvested}</strong></div><div class="points"><span>POINTS</span><strong>{farm.score}</strong></div><div class="best"><span>BEST</span><strong>{best}</strong></div></section>
   <section class="field" aria-label="Potato field">

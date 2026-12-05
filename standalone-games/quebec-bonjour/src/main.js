@@ -19,10 +19,10 @@ return `<svg viewBox="0 0 720 470" role="img" aria-label="Illustration of ${esc(
 }
 Alpine.data('bonjour',()=>({
  state:initial(),english:true,selected:null,modal:'intro',best:0,places:PLACES,items:ITEMS,sounds:SOUNDS,required:REQUIRED,
- init(){try{const saved=Number(localStorage.getItem('funapps-bonjour-best'));this.best=Number.isFinite(saved)&&saved>=0&&saved<=780?saved:0}catch{}this.$nextTick(()=>this.$refs.modal.showModal());},
+ init(){try{const saved=Number(localStorage.getItem('game9k-bonjour-best'));this.best=Number.isFinite(saved)&&saved>=0&&saved<=780?saved:0}catch{}this.$nextTick(()=>this.$refs.modal.showModal());},
  get here(){return PLACES.find(p=>p.id===this.state.place)},get scene(){return art(this.here)},get inventory(){return this.state.bag.map(id=>ITEMS[id])},get selectedItem(){return this.selected?ITEMS[this.selected]:null},get readyCount(){return REQUIRED.filter(id=>this.state.bag.includes(id)).length},get totalScore(){return score(this.state)},
  get notebook(){return PLACES.filter(p=>this.state.visited.includes(p.id))},
- change(next){this.state=next;if(this.selected&&!next.bag.includes(this.selected))this.selected=null;if(next.status==='won'){this.best=Math.max(this.best,score(next));try{localStorage.setItem('funapps-bonjour-best',String(this.best))}catch{}this.open('result');}},
+ change(next){this.state=next;if(this.selected&&!next.bag.includes(this.selected))this.selected=null;if(next.status==='won'){this.best=Math.max(this.best,score(next));try{localStorage.setItem('game9k-bonjour-best',String(this.best))}catch{}this.open('result');}},
  go(id){this.change(visit(this.state,id));},take(id){this.change(pick(this.state,id));this.selected=id;},give(){if(this.selected)this.change(offer(this.state,this.selected));},play(id){this.change(sound(this.state,id));},table(){this.change(finish(this.state));},getHint(){this.change(hint(this.state));},
  begin(){this.state=start(this.state);this.close();},open(type){this.modal=type;this.$nextTick(()=>{if(!this.$refs.modal.open)this.$refs.modal.showModal()})},close(){this.$refs.modal.close();this.modal=null;},dismiss(){if(this.modal==='intro')this.begin();else this.close()},reset(){this.state=initial();this.selected=null;this.modal='intro';},
  canPick(id){return this.state.status==='playing'&&!this.state.picked.includes(id)},has(id){return this.state.bag.includes(id)},seen(id){return this.state.visited.includes(id)}

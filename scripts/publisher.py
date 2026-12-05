@@ -45,7 +45,7 @@ def article_placement(config):
 
 
 def privacy_body(template, analytics, config):
-    statistics = ("FunApps uses Umami to count page views and interactions such as launching a game, saving an activity "
+    statistics = ("Game9K uses Umami to count page views and interactions such as launching a game, saving an activity "
                   "or opening a deal. Events identify the game or item. The script is configured to respect your "
                   "browser’s Do Not Track preference." if analytics else
                   "The hub’s optional Umami page and activity counters are currently off.")
@@ -55,7 +55,7 @@ def privacy_body(template, analytics, config):
                        "and change your decision. ")
     else:
         advertising = ("The hub, game guides and articles currently run without Google advertising tags. "
-                       "If FunApps introduces advertising, this is how Google AdSense works. ")
+                       "If Game9K introduces advertising, this is how Google AdSense works. ")
     advertising += ("Google and its advertising partners may use cookies to select and measure ads, including "
                     "personalized ads based on prior visits to this and other websites. "
                     '<a href="https://myadcenter.google.com/">Manage personalized Google ads</a> or '

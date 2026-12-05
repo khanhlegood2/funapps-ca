@@ -8,7 +8,7 @@ const inputs = { left: false, right: false, brake: false, accelerate: false };
 const keyMap = { ArrowLeft: 'left', a: 'left', ArrowRight: 'right', d: 'right', ArrowDown: 'brake', s: 'brake', ArrowUp: 'accelerate', w: 'accelerate' };
 const heldKeys = new Set(), heldPointers = new Map();
 let best = 0;
-try { best = Number(localStorage.getItem('funapps-cabot-best') || 0); } catch {}
+try { best = Number(localStorage.getItem('game9k-cabot-best') || 0); } catch {}
 function bestText() { $('best-score').textContent = best ? `Your best tour: ${best.toLocaleString()} points, saved on this device.` : 'Your best tour will be saved on this device.'; }
 bestText();
 
@@ -65,7 +65,7 @@ function finish() {
   clearInput(); $('pause').disabled = true;
   if (game.status === 'won') {
     const points = score(game);
-    if (points > best) { best = points; try { localStorage.setItem('funapps-cabot-best', String(best)); } catch {} bestText(); }
+    if (points > best) { best = points; try { localStorage.setItem('game9k-cabot-best', String(best)); } catch {} bestText(); }
     showCard(`<span class="stamp">THE LONG WAY WAS THE RIGHT WAY</span><h2>${game.photos.length === 4 ? 'An album<br>full of coast.' : 'Home with<br>a story.'}</h2><p>${game.photos.length === 4 ? 'All four postcards, one beautiful loop. That was a proper scenic drive.' : 'You made the coastal loop. There are still a few lookoffs to discover on your next trip.'}</p><div class="result-grid"><div><strong>${game.photos.length}/4</strong><span>POSTCARDS</span></div><div><strong>${Math.round(game.comfort)}%</strong><span>COMFORT</span></div><div><strong>${points.toLocaleString()}</strong><span>POINTS</span></div></div>${game.recovery ? '<p class="small-note">Tour completed with a checkpoint recovery.</p>' : ''}<button class="primary" id="again">Take the long way again</button>`);
     $('again').onclick = newTour;
   } else {

@@ -1,7 +1,7 @@
 import p5 from './vendor/p5.esm.js';
 import {COURSES,HEADINGS,COLS,ROWS,initialState,preview,sail,wait,solve,stars,coordinate,windAt,windName} from './engine.mjs';
 const $=id=>document.getElementById(id);
-const STORAGE='funapps:prairie-windrider:v1';
+const STORAGE='game9k:prairie-windrider:v1';
 let courseIndex=0,state=initialState(COURSES[0]),heading=2,power=3,history=[],sketch,canvasReady=false,hintCount=0;
 let records=COURSES.map(()=>0);
 try{const saved=JSON.parse(localStorage.getItem(STORAGE)||'null');if(Array.isArray(saved))records=records.map((_,i)=>Number.isInteger(saved[i])&&saved[i]>=0&&saved[i]<=3?saved[i]:0);}catch{}

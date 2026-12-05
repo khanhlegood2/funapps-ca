@@ -1,6 +1,6 @@
 """Play Yesterday’s Internet with keyboard and touch in Chromium.
 
-Run with the FunApps site origin or the full published game URL. Use
+Run with the Game9K site origin or the full published game URL. Use
 CHROMIUM_PATH to select a system Chromium and BROWSER_PROXY if required.
 """
 import argparse
@@ -91,7 +91,7 @@ def play_series(browser, game_url, mobile, use_proxy):
         page.locator("#yi-share").click()
         page.wait_for_function("typeof window.copiedChallenge === 'string'")
         copied = urlsplit(page.evaluate("window.copiedChallenge"))
-        assert copied.netloc == "funapps.ca" and copied.path == "/play/yesterdays-internet/"
+        assert copied.netloc == "Game9K" and copied.path == "/play/yesterdays-internet/"
         assert parse_qs(copied.query)["challenge"] == [challenge]
         if mobile:
             page.locator("#yi-new").tap()

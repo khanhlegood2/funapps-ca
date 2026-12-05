@@ -2,7 +2,7 @@ import {MORSE,ALPHABET,MISSIONS,newWatch,submitDecode,chooseReply,appendSymbol,e
 import {SignalAudio} from './audio.js';
 const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const spoken=code=>[...code].map(c=>c==='.'?'dot':'dash').join(' ');
-const STORAGE='funapps-cabot-tower-records-v1';
+const STORAGE='game9k-cabot-tower-records-v1';
 function loadRecords(){try{return updateRecords(JSON.parse(localStorage.getItem(STORAGE)),newWatch());}catch{return Array(6).fill(0);}}
 function scene(mission,completed){
  const night=mission.weather==='night',sunset=mission.weather==='sunset',fog=mission.weather==='fog';

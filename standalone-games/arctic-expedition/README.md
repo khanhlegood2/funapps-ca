@@ -2,7 +2,7 @@
 
 A moving, casual sled supply run from a Maritime visitor’s perspective, with the original turn-based Arctic expedition preserved as an optional planner. Built with **Vue 3, TypeScript, CSS and SVG**, with all runtime code bundled locally. No account, API, CDN, font download or WebGL is needed.
 
-Production path: `https://funapps.ca/play/arctic-expedition/`.
+Production path: `https://game9k.netlify.app/play/arctic-expedition/`.
 
 ## Quick play (default)
 
@@ -52,7 +52,7 @@ npm run check
 npm run build
 ```
 
-`npm run dev` starts Vite. Production files are in **web/** and use relative asset URLs. The parent FunApps Python builder copies this directory to `/play/arctic-expedition/`. Source logic is `src/engine.ts`, interface/artwork in `src/App.vue`, styling in `src/style.css`. Runtime Vue MIT notices are copied from `public/THIRD-PARTY-LICENSES.txt` into the release. Commit source, lockfile and rebuilt web output together.
+`npm run dev` starts Vite. Production files are in **web/** and use relative asset URLs. The parent Game9K Python builder copies this directory to `/play/arctic-expedition/`. Source logic is `src/engine.ts`, interface/artwork in `src/App.vue`, styling in `src/style.css`. Runtime Vue MIT notices are copied from `public/THIRD-PARTY-LICENSES.txt` into the release. Commit source, lockfile and rebuilt web output together.
 
 Ten meaningful tests verify both complete routes below, map connectivity, action limits, overnight reset, camp deployment/recovery, non-repeatable observations, failures/recovery, deadline and final-day boundaries, no invalid/post-terminal actions, and input immutability. The rules module is type-checked and Vite compiles the Vue interface.
 

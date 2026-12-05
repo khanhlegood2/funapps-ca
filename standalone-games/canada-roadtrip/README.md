@@ -15,7 +15,7 @@ The original turn-based journey remains available through **Trip planner** (`?mo
 
 Quick QA: load the page and verify scenery is visible immediately, start, snap while the frame glows, verify score/card increase, pause/resume, then finish and restart. Six new rule tests cover all ten captures, duplicate/missed shots, demo, pause/resume, bounded deltas and completion/reset.
 
-Production address: `https://funapps.ca/play/canada-roadtrip/`.
+Production address: `https://game9k.netlify.app/play/canada-roadtrip/`.
 
 ## Build and run
 
@@ -26,7 +26,7 @@ npm run build
 npm run dev
 ```
 
-Node 24 or newer is recommended (tests use Node's native TypeScript stripping). Production is the `web/` directory; `web/index.html` uses relative, locally bundled assets and can be served under any subdirectory. The parent FunApps Python build copies this directory. `src/engine.ts` contains all deterministic game rules; `src/App.vue` renders the UI and SVG map. The lockfile pins all dependencies.
+Node 24 or newer is recommended (tests use Node's native TypeScript stripping). Production is the `web/` directory; `web/index.html` uses relative, locally bundled assets and can be served under any subdirectory. The parent Game9K Python build copies this directory. `src/engine.ts` contains all deterministic game rules; `src/App.vue` renders the UI and SVG map. The lockfile pins all dependencies.
 
 ## Rules and controls
 

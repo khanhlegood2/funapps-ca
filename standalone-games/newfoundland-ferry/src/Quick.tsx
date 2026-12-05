@@ -195,7 +195,7 @@ export default function Quick() {
   return (
     <div className={`rush-app ${paused ? "is-paused" : ""}`}>
       <header className="rush-top">
-        <a href="https://funapps.ca/">FUNAPPS</a>
+        <a href="https://game9k.netlify.app/">GAME9K</a>
         <h1>
           Newfoundland <span>Ferry</span>
         </h1>

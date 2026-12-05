@@ -34,7 +34,7 @@ Recovery check: on the first request choose **Du pain, s’il vous plaît.** (**
 
 A complete illustrated neighbourhood adventure built with **Alpine.js 3.17.5**, native HTML/SVG/CSS and a locally bundled JavaScript runtime. A Maritime visitor follows clues around the invented Québec village of Port-Lumière, carries parcels to their recipients, helps a market grower, and finds the right place for a neighbourhood supper.
 
-Production route: `https://funapps.ca/play/quebec-bonjour/`.
+Production route: `https://game9k.netlify.app/play/quebec-bonjour/`.
 
 ## Play
 
@@ -85,7 +85,7 @@ npm run build
 
 Node 22+ is sufficient; verified on Node 24. The dependency lockfile is committed. `build.mjs` bundles Alpine and its Vue reactivity dependencies through esbuild, copies HTML/CSS, and retains their full MIT notices in `web/THIRD-PARTY-LICENSES.txt`.
 
-Deploy all of `web/` recursively. Runtime asset URLs are relative. The parent FunApps Python build can copy the directory into `/play/quebec-bonjour/`; an independent static host also works. No runtime CDN, remote font, account, API key, image service or analytics is needed. All scene art is original SVG generated from trusted built-in data.
+Deploy all of `web/` recursively. Runtime asset URLs are relative. The parent Game9K Python build can copy the directory into `/play/quebec-bonjour/`; an independent static host also works. No runtime CDN, remote font, account, API key, image service or analytics is needed. All scene art is original SVG generated from trusted built-in data.
 
 Ten rule tests cover basic and maximal winning paths, pickup locations/uniqueness, recoverable wrong offers, atomic exchanges, melody recovery/uniqueness, destination and inventory requirements, hint scoring/unique visits, immutable state and ended-game guards, and bilingual content coverage.
 
