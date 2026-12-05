@@ -23,13 +23,13 @@ def routes(apps):
 
 def home_sections(apps):
     groups = []
-    for title, anchor in (("Go out", "go-out"), ("Find a deal", "find-a-deal")):
+    for title, anchor, key, default in (("Go out", "go-out", "nav.goOut", "Đi chơi"), ("Find a deal", "find-a-deal", "nav.findDeal", "Tìm ưu đãi")):
         cards = []
         for app in (app for app in apps if app["section"] == title):
             slug = app["slug"]
             cards.append(f'''<article class="app-teaser"><img src="/icons/{slug}.png" width="70" height="70" alt="">
 <div><h3><a href="/apps/{slug}/">{escape(app['name'])}</a></h3><p>{escape(app['description'])}</p></div></article>''')
-        groups.append(f'<section id="{anchor}" class="app-shelf"><h2>{title}</h2>{"".join(cards)}</section>')
+        groups.append(f'<section id="{anchor}" class="app-shelf"><h2 data-i18n="{key}">{default}</h2>{"".join(cards)}</section>')
     return '<div class="app-shelves">' + ''.join(groups) + '</div>'
 
 
@@ -110,7 +110,9 @@ def publish(dist, base, page_head, apps):
             head = page_head(title+" | FunApps", description, canonical, schema)
             head = head.replace('</head>', '<link rel="stylesheet" href="/lifestyle.css"><script src="/lifestyle.js" defer></script></head>')
             heading = "Go out" if app["section"] == "Go out" else "Find a deal"
-            head = head.replace('<a href="/#arcade">All games</a>', f'<a href="/#{heading.lower().replace(" ","-")}">{heading}</a>')
+            heading_key = "nav.goOut" if heading == "Go out" else "nav.findDeal"
+            heading_default = "Đi chơi" if heading == "Go out" else "Tìm ưu đãi"
+            head = head.replace('<a href="/#arcade" data-i18n="detail.allGames">Tất cả trò chơi</a>', f'<a href="/#{heading.lower().replace(" ","-")}" data-i18n="{heading_key}">{heading_default}</a>')
             region_nav = ''
             if slug == "two-hour-escape":
                 region_nav = '<nav class="regions" aria-label="Local outing guides"><a href="/apps/two-hour-escape/">Both regions</a>' + ''.join(f'<a href="/apps/two-hour-escape/{r.lower()}/">{r} guide</a>' for r in REGIONS)+'</nav>'
@@ -132,6 +134,6 @@ def publish(dist, base, page_head, apps):
 <p class="source-note" id="source-note">{escape(note)}</p>{summary}<p id="count" role="status"></p>
 <div class="results">{cards}</div><p id="no-results" hidden>No matches for these choices. Try another filter or reset.</p>
 <script type="application/json" id="app-state">{json.dumps(state)}</script>
-<footer class="app-footer"><a href="/games/{app['related_game']['slug']}/">Try {escape(app['related_game']['name'])}</a><a href="/">FunApps home</a><a href="/#{heading.lower().replace(" ","-")}">More ways to {heading.lower()}</a><a href="/privacy/">Privacy</a><a href="/contact/">About &amp; contact</a></footer></main></body></html>'''
+<footer class="app-footer"><a href="/games/{app['related_game']['slug']}/">Try {escape(app['related_game']['name'])}</a><a href="/" data-i18n="brand.home">Trang chủ funapps.ca</a><a href="/#{heading.lower().replace(" ","-")}">More ways to {heading.lower()}</a><a href="/privacy/" data-i18n="footer.privacy">Quyền riêng tư</a><a href="/contact/" data-i18n="footer.about">Giới thiệu &amp; liên hệ</a></footer></main></body></html>'''
             (destination / "index.html").write_text(head + markup)
         apply_favicons(slug, root)

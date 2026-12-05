@@ -1,6 +1,7 @@
 """Checks for catalogue input and generated search-engine output."""
 import copy
 import json
+import re
 import unittest
 from unittest.mock import patch
 from pathlib import Path
@@ -108,6 +109,71 @@ class CatalogueBuildTests(unittest.TestCase):
             build.validate_config(self.config)
         game["url"] = f"https://funapps.ca/play/{game['slug']}/"
         self.assertTrue(build.validate_config(self.config))
+
+
+class LanguageToggleTests(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(__file__).parent
+        self.i18n = (self.root / "i18n.js").read_text(encoding="utf-8")
+        self.index = (self.root / "index.html").read_text(encoding="utf-8")
+
+    def test_twelve_languages_with_vietnamese_default(self):
+        codes = re.findall(r"\{ code: '(\w+)'", self.i18n)
+        self.assertEqual(len(codes), 12)
+        self.assertEqual(codes[0], "vi")
+        self.assertIn("DEFAULT_LANG = 'vi'", self.i18n)
+        self.assertIn("funapps-lang-v1", self.i18n)
+        # Arabic is the only right-to-left language.
+        self.assertEqual(self.i18n.count("dir: 'rtl'"), 1)
+        self.assertIn("{ code: 'ar'", self.i18n)
+
+    def test_every_language_has_identical_keys(self):
+        langs = ["vi", "en", "fr", "es", "zh", "ja", "ko", "de", "pt", "ru", "ar", "hi"]
+        blocks = {}
+        for lang in langs:
+            start = self.i18n.index(f"    {lang}: {{")
+            rest = self.i18n[start:]
+            end = len(rest)
+            for other in langs:
+                if other == lang:
+                    continue
+                idx = rest.find(f"\n    {other}: {{", 10)
+                if 0 < idx < end:
+                    end = idx
+            close = rest.find("\n  };")
+            if 0 < close < end:
+                end = close
+            blocks[lang] = set(re.findall(r"'([A-Za-z0-9.]+)':", rest[:end]))
+        for lang in langs:
+            self.assertEqual(blocks[lang], blocks["vi"], f"{lang} keys differ from vi")
+
+    def test_homepage_defaults_to_vietnamese_with_toggle(self):
+        self.assertIn('<html lang="vi">', self.index)
+        self.assertIn('id="lang-toggle"', self.index)
+        self.assertIn('id="lang-menu"', self.index)
+        self.assertIn('src="i18n.js"', self.index)
+        self.assertIn('href="i18n.css"', self.index)
+        # Vietnamese default copy is server-rendered (no flash of English).
+        self.assertIn("Bỏ qua tới trò chơi", self.index)
+        self.assertIn("Bến cảng", self.index)
+        # i18n.js loads before the dynamic renderers that consume FunI18n.
+        self.assertLess(self.index.index('src="i18n.js"'), self.index.index('src="app.js"'))
+        self.assertLess(self.index.index('src="i18n.js"'), self.index.index('src="catalogue.js"'))
+
+    def test_every_homepage_key_exists_in_dictionary(self):
+        used = set(re.findall(r'data-i18n(?:-html|-placeholder|-aria-label|-alt|-title|-content|-template|-aria-template)?="([^"]+)"', self.index))
+        self.assertTrue(used)
+        for key in used:
+            self.assertIn(f"'{key}'", self.i18n, f"missing translation key {key}")
+
+    def test_build_publishes_i18n_assets_and_detail_toggle(self):
+        self.assertIn("i18n.js", build.PUBLIC_FILES)
+        self.assertIn("i18n.css", build.PUBLIC_FILES)
+        head = build.page_head("T | FunApps", "D", "https://funapps.ca/x/")
+        self.assertIn('<html lang="vi">', head)
+        self.assertIn('id="lang-toggle"', head)
+        self.assertIn("/i18n.js", head)
+        self.assertIn("/i18n.css", head)
 
 
 if __name__ == "__main__":

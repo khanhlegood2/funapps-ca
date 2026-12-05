@@ -6,8 +6,38 @@
   const title = document.getElementById('dialog-title');
   const filterNote = document.getElementById('filter-note');
   let lastTrigger;
+  const i18n = window.FunI18n;
+  const FALLBACK = {
+    'app.loadError': 'The activities could not load. Please refresh and try again.',
+    'app.activity': 'activity',
+    'app.activities': 'activities',
+    'app.savedBrowser': 'Saved picks stay in this browser',
+    'app.savedVisit': 'Saved picks last for this visit',
+    'app.emptyFavorites': 'Nothing saved yet. Tap the heart on an activity to keep it handy here.',
+    'app.emptyOther': 'No activities in this collection yet.',
+    'app.savePrefix': 'Save',
+    'app.open': 'OPEN',
+    'app.play': 'LET’S PLAY',
+    'app.saved': 'Saved',
+    'app.removed': 'Removed',
+    'app.surpriseEmpty': 'Save an activity first, or choose another collection.'
+  };
+  function t(key, vars) {
+    if (i18n) return i18n.t(key, vars);
+    let text = FALLBACK[key] || key;
+    if (vars) for (const [name, value] of Object.entries(vars)) text = text.split('{' + name + '}').join(String(value));
+    return text;
+  }
+  function activityUnit(count) {
+    const lang = i18n ? i18n.lang : 'en';
+    const singularLangs = ['en', 'fr', 'es', 'de', 'pt'];
+    return (count === 1 && singularLangs.includes(lang)) ? t('app.activity') : t('app.activities');
+  }
+  function savedNote() {
+    return storageAvailable ? t('app.savedBrowser') : t('app.savedVisit');
+  }
   if (!window.FunGames || !Array.isArray(window.FunGames.list)) {
-    grid.textContent = 'The activities could not load. Please refresh and try again.';
+    grid.textContent = t('app.loadError');
     return;
   }
   const games = window.FunGames.list;
@@ -45,10 +75,10 @@
   function render() {
     const visibleGames = games.filter(matches);
     grid.replaceChildren();
-    filterNote.textContent = `${visibleGames.length} ${visibleGames.length === 1 ? 'activity' : 'activities'} · ${storageAvailable ? 'Saved picks stay in this browser' : 'Saved picks last for this visit'}`;
+    filterNote.textContent = `${visibleGames.length} ${activityUnit(visibleGames.length)} · ${savedNote()}`;
     if (!visibleGames.length) {
       const empty = document.createElement('p'); empty.className = 'empty-filter';
-      empty.textContent = selectedFilter === 'favorites' ? 'Nothing saved yet. Tap the heart on an activity to keep it handy here.' : 'No activities in this collection yet.';
+      empty.textContent = selectedFilter === 'favorites' ? t('app.emptyFavorites') : t('app.emptyOther');
       grid.append(empty); return;
     }
     visibleGames.forEach(game => {
@@ -59,7 +89,7 @@
       icon.className = 'card-symbol'; icon.src = '/icons/' + game.id + '.png';
       icon.alt = ''; icon.width = 84; icon.height = 84; icon.loading = 'lazy';
       const favorite = document.createElement('button'); favorite.type = 'button'; favorite.className = 'card-favorite';
-      const active = favorites.has(game.id); favorite.setAttribute('aria-pressed', String(active)); favorite.setAttribute('aria-label', `Save ${game.title}`); favorite.textContent = active ? '♥' : '♡';
+      const active = favorites.has(game.id); favorite.setAttribute('aria-pressed', String(active)); favorite.setAttribute('aria-label', `${t('app.savePrefix')} ${game.title}`); favorite.textContent = active ? '♥' : '♡';
       favorite.addEventListener('click', () => {
         if (favorites.has(game.id)) favorites.delete(game.id); else favorites.add(game.id);
         saveFavorites();
@@ -68,7 +98,7 @@
           render(); document.querySelector('[data-filter="favorites"]').focus();
         } else {
           const saved = favorites.has(game.id); favorite.setAttribute('aria-pressed', String(saved)); favorite.textContent = saved ? '♥' : '♡';
-          filterNote.textContent = `${saved ? 'Saved' : 'Removed'} ${game.title} · ${storageAvailable ? 'Saved picks stay in this browser' : 'Saved picks last for this visit'}`;
+          filterNote.textContent = `${t(saved ? 'app.saved' : 'app.removed')} ${game.title} · ${savedNote()}`;
         }
       });
       art.append(icon, favorite);
@@ -85,8 +115,8 @@
       }
       else button.type = 'button';
       button.className = 'play-button';
-      button.setAttribute('aria-label', `${explore ? 'Open' : 'Let’s play'} ${game.title}`);
-      button.innerHTML = explore ? 'OPEN <span aria-hidden="true">↗</span>' : 'LET’S PLAY <span aria-hidden="true">↗</span>';
+      button.setAttribute('aria-label', `${t(explore ? 'app.open' : 'app.play')} ${game.title}`);
+      button.innerHTML = `${t(explore ? 'app.open' : 'app.play')} <span aria-hidden="true">↗</span>`;
       if (!game.href) button.addEventListener('click', () => openGame(game, button));
       body.append(tag, heading, desc, button); card.append(art, body); grid.append(card);
     });
@@ -97,7 +127,8 @@
     render();
   }));
   render();
-  document.getElementById('surprise').addEventListener('click', event => { const pool = games.filter(matches); if (pool.length) openGame(pool[Math.floor(Math.random() * pool.length)], event.currentTarget); else filterNote.textContent = 'Save an activity first, or choose another collection.'; });
+  document.addEventListener('funapps:languagechange', render);
+  document.getElementById('surprise').addEventListener('click', event => { const pool = games.filter(matches); if (pool.length) openGame(pool[Math.floor(Math.random() * pool.length)], event.currentTarget); else filterNote.textContent = t('app.surpriseEmpty'); });
   document.getElementById('close-dialog').addEventListener('click', () => dialog.close());
   dialog.addEventListener('close', () => { window.FunGames.unmount(container); if (lastTrigger && lastTrigger.isConnected) lastTrigger.focus(); });
 })();
