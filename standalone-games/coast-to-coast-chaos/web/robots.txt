@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://coast-to-coast.funapps.ca/sitemap.xml

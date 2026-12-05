@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://loquacious-kashata-3d2d49.netlify.app/sitemap.xml

@@ -190,8 +190,6 @@ def detail_page(config, game, games, apps=()):
     companion = next((app for app in apps if app["related_game"]["slug"] == game["slug"]), None)
     app_link = (f'<p><a href="/apps/{companion["slug"]}/">{esc(companion["action"])} with {esc(companion["name"])}</a></p>'
                 if companion else "")
-    story_link = (f'<p><a href="{BLACK_FRIDAY_PATH}">Read the story behind Canada’s other Black Friday</a></p>'
-                  if game["slug"] == "avro-arrow" else "")
     related = sorted((other for other in games if other["slug"] != game["slug"]),
                      key=lambda other: other["category"] != game["category"])[:3]
     return page_head(game["name"] + " — Play online | Game9K", game["description"], canonical, data,
@@ -206,7 +204,7 @@ def detail_page(config, game, games, apps=()):
 <button type="button" data-share-trigger hidden data-i18n="detail.share">Chia sẻ trò chơi</button>
 <span role="status"></span><textarea readonly hidden rows="2" aria-label="Game link to copy"></textarea>
 </div>
-<p class="detail-note" data-i18n="detail.opensNote">Mở trò chơi trong tab này. Không cần tải xuống.</p>{app_link}{story_link}{source_link}</div>
+<p class="detail-note" data-i18n="detail.opensNote">Mở trò chơi trong tab này. Không cần tải xuống.</p>{app_link}{source_link}</div>
 <div class="detail-art" style="--card-color: {game['color']}" aria-hidden="true"><img src="/icons/{game['slug']}.png" alt="" width="128" height="128"><span class="detail-art-label" data-i18n="detail.artLabel">Một chút thời gian, thật xứng đáng.</span></div>
 </section>{controls}
 <section class="detail-related" aria-labelledby="more-title"><p class="eyebrow" data-i18n="detail.keepGoing">Tiếp tục niềm vui</p><h2 id="more-title" data-i18n="detail.oneMore">Thêm một ván nữa?</h2><div class="arcade-grid">{''.join(game_card(other, "related") for other in related)}</div></section>
@@ -217,8 +215,7 @@ def detail_page(config, game, games, apps=()):
 def black_friday_page(base, games, ads=None):
     canonical = base + BLACK_FRIDAY_PATH
     headline = "Canada’s other Black Friday: the day the Avro Arrow was cancelled"
-    description = "Discover Canada’s aviation Black Friday on February 20, 1959, how it differs from retail Black Friday and Cyber Monday, and play the free Avro Arrow game."
-    arrow = next(game for game in games if game["slug"] == "avro-arrow")
+    description = "Discover Canada’s aviation Black Friday on February 20, 1959, how it differs from retail Black Friday and Cyber Monday."
     data = {"@context": "https://schema.org", "@type": "Article",
             "headline": headline, "description": description, "url": canonical,
             "mainEntityOfPage": canonical, "datePublished": BLACK_FRIDAY_PUBLISHED,
@@ -231,7 +228,7 @@ def black_friday_page(base, games, ads=None):
     head = head.replace("</head>", f'<meta property="article:published_time" content="{BLACK_FRIDAY_PUBLISHED}">\n</head>')
     body = (ROOT / "articles" / "avro-arrow-black-friday.html").read_text(encoding="utf-8")
     body = body.replace("<!-- ARTICLE_AD -->", publisher.article_placement(ads or publisher.Adsense()))
-    return head + body.replace("<!-- ARROW_PLAY_URL -->", esc(arrow["url"]))
+    return head + body
 
 
 def sitemap_urls(config, games, apps=None):

@@ -26,7 +26,7 @@ Open <http://localhost:8080/>. Python 3 is the only build dependency. The build 
 
 The Netlify output does not include the optional multiplayer Node server or its UI. Those sources are retained for a separate Node deployment; Netlify static hosting cannot run its persistent rooms and Server-Sent Events server.
 
-The hub runs on the Netlify address `https://game9k.netlify.app/` without custom-domain DNS setup. The build still emits an HTTPS `www.funapps.ca` redirect to that address so old links keep working. Keep existing game subdomains pointed at their own projects. In particular, do not point Donair or Clams at this hub.
+The hub runs on the Netlify address `https://game9k.netlify.app/` without custom-domain DNS setup. The build still emits an HTTPS `www.funapps.ca` redirect to that address so old links keep working.
 
 Submit **https://game9k.netlify.app/sitemap.xml** in the verified `game9k.netlify.app` Google Search Console domain property once the domain serves this deployment. It contains the hub, game detail pages, the bundled games, Packet Trace, and the verified game subdomains listed in the catalogue. The foreign `netlify.app` game URLs remain working play links but are excluded from this domain's sitemap. A sitemap helps discovery; it does not guarantee indexing.
 
